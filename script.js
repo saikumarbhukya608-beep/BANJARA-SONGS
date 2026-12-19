@@ -1,11 +1,19 @@
+/*
+  MANUAL GITHUB SONG UPLOAD:
+  1. Upload your MP3 into the repository's songs/ folder.
+  2. Add one object below with its exact filename.
+  3. Commit changes. GitHub Pages will publish the update.
+  Use only audio you own or have permission to distribute.
+*/
+
 const songs = [
-  {
-    title: "Banjara Traditional Song",
-    artist: "Banjara Folk Music",
-    language: "Lambadi",
-    file: "https://raw.githubusercontent.com/saikumarbhukya608-beep/BANJARA-SONGS/main/songs/mp3.mpeg",
-    symbol: "✺"
-  }
+  { title: "Gondi Traditional Song", artist: "Add singer name", language: "Gondi", file: "songs/gondi-song.mp3", symbol: "◈" },
+  { title: "Koya Traditional Song", artist: "Add singer name", language: "Koya", file: "songs/koya-song.mp3", symbol: "✳" },
+  { title: "Lambadi Folk Song", artist: "Add singer name", language: "Lambadi", file: "songs/lambadi-song.mp3", symbol: "✺" },
+  { title: "Savara Folk Song", artist: "Add singer name", language: "Savara", file: "songs/savara-song.mp3", symbol: "⌁" },
+  { title: "Chenchu Folk Song", artist: "Add singer name", language: "Chenchu", file: "songs/chenchu-song.mp3", symbol: "❋" },
+  { title: "Kolami Folk Song", artist: "Add singer name", language: "Kolami", file: "songs/kolami-song.mp3", symbol: "◇" },
+  { title: "Kui Folk Song", artist: "Add singer name", language: "Kui", file: "songs/kui-song.mp3", symbol: "✧" }
 ];
 
 const audio = document.getElementById("audioPlayer");
@@ -32,19 +40,11 @@ const coverClass = language => "cover-" + language.toLowerCase();
 
 function renderSongs() {
   const query = searchInput.value.trim().toLowerCase();
-
-  const visible = songs
-    .map((song, index) => ({ song, index }))
-    .filter(({ song }) => {
-      const matchesLanguage =
-        activeLanguage === "All" || song.language === activeLanguage;
-
-      const matchesSearch = [
-        song.title, song.artist, song.language
-      ].some(value => value.toLowerCase().includes(query));
-
-      return matchesLanguage && matchesSearch;
-    });
+  const visible = songs.map((song, index) => ({ song, index })).filter(({ song }) => {
+    const matchesLanguage = activeLanguage === "All" || song.language === activeLanguage;
+    const matchesSearch = [song.title, song.artist, song.language].some(value => value.toLowerCase().includes(query));
+    return matchesLanguage && matchesSearch;
+  });
 
   songGrid.innerHTML = "";
   emptyState.hidden = visible.length > 0;
@@ -55,22 +55,21 @@ function renderSongs() {
 
     const cover = document.createElement("div");
     cover.className = `cover-art ${coverClass(song.language)}`;
-
     const symbol = document.createElement("span");
     symbol.className = "cover-symbol";
-    symbol.textContent = song.symbol;
+    symbol.textContent = song.symbol || "♫";
     cover.appendChild(symbol);
 
     const title = document.createElement("h3");
     title.textContent = song.title;
-
     const artist = document.createElement("p");
     artist.textContent = `${song.artist} · ${song.language}`;
 
     const button = document.createElement("button");
     button.className = "card-play";
-    button.textContent = "▶";
     button.type = "button";
+    button.textContent = "▶";
+    button.setAttribute("aria-label", `Play ${song.title}`);
     button.addEventListener("click", () => playSong(index));
 
     card.append(cover, title, artist, button);
@@ -80,37 +79,28 @@ function renderSongs() {
 
 function setLanguage(language) {
   activeLanguage = language;
-  songHeading.textContent =
-    language === "All" ? "All songs" : `${language} songs`;
-
+  songHeading.textContent = language === "All" ? "All songs" : `${language} songs`;
   document.querySelectorAll("[data-language]").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.language === language
-    );
+    button.classList.toggle("active", button.dataset.language === language);
   });
-
   renderSongs();
 }
 
 function playSong(index) {
-  if (index < 0 || index >= songs.length) return;
-
+  if (!Number.isInteger(index) || index < 0 || index >= songs.length) return;
   currentIndex = index;
   const song = songs[index];
-
   audio.src = song.file;
   nowTitle.textContent = song.title;
   nowArtist.textContent = `${song.artist} · ${song.language}`;
-  miniCover.textContent = song.symbol;
+  miniCover.textContent = song.symbol || "♫";
   miniCover.className = `mini-cover ${coverClass(song.language)}`;
-
   seekBar.value = 0;
   currentTimeEl.textContent = "0:00";
   totalTimeEl.textContent = "0:00";
-
-  audio.play().catch(() => {
-    alert("Song could not play. Please check your internet connection and GitHub MP3 link.");
+  audio.play().then(updatePlayButton).catch(() => {
+    updatePlayButton();
+    alert(`Could not play "${song.title}". Check that ${song.file} exists in your GitHub repository and that the filename matches exactly.`);
   });
 }
 
@@ -118,39 +108,29 @@ function updatePlayButton() {
   const playing = !audio.paused;
   playBtn.textContent = playing ? "Ⅱ" : "▶";
   playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+  playBtn.title = playing ? "Pause" : "Play";
 }
 
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
-
-  return `${Math.floor(seconds / 60)}:${String(
-    Math.floor(seconds % 60)
-  ).padStart(2, "0")}`;
+  return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 }
 
 function nextSong() {
   if (!songs.length) return;
-
   if (shuffle && songs.length > 1) {
     let next;
-    do {
-      next = Math.floor(Math.random() * songs.length);
-    } while (next === currentIndex);
-
+    do { next = Math.floor(Math.random() * songs.length); } while (next === currentIndex);
     playSong(next);
   } else {
     playSong((currentIndex + 1) % songs.length);
   }
 }
 
-document.querySelectorAll(
-  ".filter-chip, .side-playlist, .language-tile"
-).forEach(button => {
+document.querySelectorAll(".filter-chip, .side-playlist, .language-tile").forEach(button => {
   button.addEventListener("click", () => {
     setLanguage(button.dataset.language);
-    document.getElementById("search-area").scrollIntoView({
-      behavior: "smooth"
-    });
+    document.getElementById("search-area").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
 
@@ -158,66 +138,49 @@ searchInput.addEventListener("input", renderSongs);
 
 playBtn.addEventListener("click", () => {
   if (currentIndex === -1) {
-    playSong(0);
+    const first = songs.findIndex(song => activeLanguage === "All" || song.language === activeLanguage);
+    if (first !== -1) playSong(first);
   } else if (audio.paused) {
-    audio.play().catch(() => alert("Unable to play song."));
+    audio.play().catch(() => alert("Unable to play this song. Check the MP3 file."));
   } else {
     audio.pause();
   }
 });
 
 document.getElementById("nextBtn").addEventListener("click", nextSong);
-
 document.getElementById("previousBtn").addEventListener("click", () => {
-  if (currentIndex !== -1) {
-    playSong((currentIndex - 1 + songs.length) % songs.length);
-  }
+  if (currentIndex === -1) return;
+  playSong((currentIndex - 1 + songs.length) % songs.length);
 });
-
 document.getElementById("shuffleBtn").addEventListener("click", event => {
   shuffle = !shuffle;
   event.currentTarget.classList.toggle("enabled", shuffle);
 });
-
 document.getElementById("repeatBtn").addEventListener("click", event => {
   repeat = !repeat;
   event.currentTarget.classList.toggle("enabled", repeat);
 });
-
 audio.addEventListener("ended", () => {
   if (repeat) {
     audio.currentTime = 0;
     audio.play().catch(() => {});
-  } else {
-    nextSong();
-  }
+  } else nextSong();
 });
-
 audio.addEventListener("play", updatePlayButton);
 audio.addEventListener("pause", updatePlayButton);
-
-audio.addEventListener("loadedmetadata", () => {
-  totalTimeEl.textContent = formatTime(audio.duration);
-});
-
+audio.addEventListener("loadedmetadata", () => totalTimeEl.textContent = formatTime(audio.duration));
 audio.addEventListener("timeupdate", () => {
-  if (audio.duration > 0) {
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
     seekBar.value = (audio.currentTime / audio.duration) * 100;
     currentTimeEl.textContent = formatTime(audio.currentTime);
   }
 });
-
 seekBar.addEventListener("input", () => {
-  if (audio.duration > 0) {
-    audio.currentTime =
-      (Number(seekBar.value) / 100) * audio.duration;
-  }
+  if (Number.isFinite(audio.duration)) audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
 });
-
 document.getElementById("volumeBar").addEventListener("input", event => {
   audio.volume = Number(event.target.value);
 });
-
 likeBtn.addEventListener("click", () => {
   liked = !liked;
   likeBtn.classList.toggle("liked", liked);
