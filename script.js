@@ -7,13 +7,13 @@
 */
 
 const songs = [
-  { title: "Gondi Traditional Song", artist: "Add singer name", language: "Gondi", file: "songs/gondi-song.mp3", symbol: "◈" },
-  { title: "Koya Traditional Song", artist: "Add singer name", language: "Koya", file: "songs/koya-song.mp3", symbol: "✳" },
-  { title: "Lambadi Folk Song", artist: "Add singer name", language: "Lambadi", file: "songs/lambadi-song.mp3", symbol: "✺" },
-  { title: "Savara Folk Song", artist: "Add singer name", language: "Savara", file: "songs/savara-song.mp3", symbol: "⌁" },
-  { title: "Chenchu Folk Song", artist: "Add singer name", language: "Chenchu", file: "songs/chenchu-song.mp3", symbol: "❋" },
-  { title: "Kolami Folk Song", artist: "Add singer name", language: "Kolami", file: "songs/kolami-song.mp3", symbol: "◇" },
-  { title: "Kui Folk Song", artist: "Add singer name", language: "Kui", file: "songs/kui-song.mp3", symbol: "✧" }
+  {
+    title: "Banjara Traditional Song",
+    artist: "Banjara Folk Music",
+    language: "Lambadi",
+    file: "songs/mp3.mpeg",
+    symbol: "✺"
+  }
 ];
 
 const audio = document.getElementById("audioPlayer");
