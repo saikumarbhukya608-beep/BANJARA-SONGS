@@ -36,3 +36,36 @@
 .footer p {
     margin: 5px;
 }
+
+
+/* Online Banjara / Lambadi YouTube search */
+.online-banjara { margin-top: 28px; }
+.online-note, .online-help { color: #aaa; font-size: 0.9rem; margin-top: 8px; }
+.online-search-row { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 8px; }
+.online-search-row input { flex:1 1 230px; min-width:0; border:1px solid #444; border-radius:24px; padding:12px 16px; background:#222; color:#fff; }
+.online-search-row button { border:0; border-radius:24px; padding:11px 17px; background:#1db954; color:#07150c; font-weight:700; cursor:pointer; }
+.online-search-row button:hover { filter:brightness(1.08); }
+.youtube-player-wrap { width:100%; max-width:850px; aspect-ratio:16/9; margin:18px 0; background:#000; border-radius:14px; overflow:hidden; }
+.youtube-player-wrap iframe { width:100%; height:100%; border:0; }
+.online-song-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; margin-top:18px; }
+.online-song-card { background:#202020; border-radius:12px; overflow:hidden; padding:10px; cursor:pointer; transition:background .2s,transform .2s; }
+.online-song-card:hover { background:#2b2b2b; transform:translateY(-2px); }
+.online-song-card img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:8px; display:block; }
+.online-song-card h3 { color:#fff; font-size:.95rem; line-height:1.35; margin:10px 2px 5px; }
+.online-song-card p { color:#aaa; font-size:.8rem; margin:0 2px 4px; }
+@media(max-width:600px) { .online-search-row { flex-direction:column; } .online-search-row button { width:100%; } }
+
+/* Online Banjara playlist and YouTube player */
+.online-actions, .online-player-controls, .online-card-actions { display:flex; flex-wrap:wrap; gap:9px; margin:12px 0; }
+.online-actions button, .online-player-controls button, .online-card-actions button { border:1px solid #444; border-radius:22px; padding:10px 15px; background:#262626; color:#fff; font-weight:650; cursor:pointer; }
+.online-actions button:first-child { background:#1db954; color:#07150c; border-color:#1db954; }
+.online-actions button:hover, .online-player-controls button:hover, .online-card-actions button:hover { filter:brightness(1.18); }
+.online-player-controls button.enabled { background:#1db954; color:#07150c; }
+.online-now-playing { margin:14px 0 8px; color:#fff; font-weight:650; }
+.online-subheading { margin:22px 0 8px; color:#fff; font-size:1.1rem; }
+.online-card-actions { margin:10px 2px 2px; }
+.online-card-actions button { padding:7px 11px; font-size:.82rem; }
+.online-card-actions button:disabled { opacity:.65; cursor:default; }
+.youtube-player-wrap { width:100%; max-width:760px; aspect-ratio:16/9; margin:16px auto; border-radius:14px; overflow:hidden; background:#000; }
+.youtube-player-wrap #youtubePlayer, .youtube-player-wrap iframe { width:100%; height:100%; border:0; }
+@media(max-width:600px) { .online-actions, .online-player-controls { gap:7px; } .online-actions button, .online-player-controls button { flex:1 1 auto; } }

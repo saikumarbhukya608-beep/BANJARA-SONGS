@@ -166,6 +166,46 @@
         </section>
 
 
+        <!-- ONLINE BANJARA SONGS -->
+        <section class="section-block online-banjara" id="online-banjara">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">STREAM ONLINE</p>
+                    <h2>Online Banjara Songs</h2>
+                    <p class="online-note">Search YouTube for Banjara / Lambadi songs and play them here.</p>
+                </div>
+            </div>
+            <div class="online-search-row">
+                <input id="youtubeApiKey" type="password" placeholder="Paste YouTube Data API key once" aria-label="YouTube API key">
+                <button id="saveApiKeyBtn" type="button">Save key</button>
+            </div>
+            <div class="online-search-row">
+                <input id="onlineQuery" type="search" placeholder="Search Banjara / Lambadi songs..." aria-label="Search online Banjara songs">
+                <button id="searchOnlineBtn" type="button">Search All Songs</button>
+            </div>
+            <div class="online-actions">
+                <button id="playAllOnlineBtn" type="button">▶ Play All</button>
+                <button id="addAllOnlineBtn" type="button">♥ Add All to Library</button>
+                <button id="refreshOnlineBtn" type="button">↻ Refresh New Songs</button>
+            </div>
+            <p class="online-help" id="onlineStatus">Add a YouTube Data API key once. Only Creative Commons and embeddable results are searched. New results refresh daily.</p>
+            <div class="online-now-playing" id="onlineNowPlaying">No online song selected</div>
+            <div class="online-player-controls">
+                <button id="onlinePrevBtn" type="button" aria-label="Previous online song">|◀</button>
+                <button id="onlinePlayPauseBtn" type="button" aria-label="Play or pause online song">▶ / Ⅱ</button>
+                <button id="onlineNextBtn" type="button" aria-label="Next online song">▶|</button>
+                <button id="onlineShuffleBtn" type="button" aria-pressed="false">🔀 Shuffle</button>
+                <button id="onlineRepeatBtn" type="button" aria-pressed="false">🔁 Repeat</button>
+            </div>
+            <div class="youtube-player-wrap" id="youtubePlayerWrap" hidden>
+                <div id="youtubePlayer"></div>
+            </div>
+            <h3 class="online-subheading">New Banjara Songs</h3>
+            <div class="online-song-grid" id="onlineSongGrid"></div>
+            <h3 class="online-subheading">Your Online Library</h3>
+            <div class="online-song-grid" id="onlineLibraryGrid"></div>
+        </section>
+
         <!-- FOOTER -->
         <footer class="footer">
 
