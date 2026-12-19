@@ -1,11 +1,3 @@
-/*
-  MANUAL GITHUB SONG UPLOAD:
-  1. Upload your MP3 into the repository's songs/ folder.
-  2. Add one object below with its exact filename.
-  3. Commit changes. GitHub Pages will publish the update.
-  Use only audio you own or have permission to distribute.
-*/
-
 const songs = [
   {
     title: "Banjara Traditional Song",
