@@ -376,3 +376,165 @@ footer {
     border-radius: 12px;
   }
 }
+
+/* =================================
+   ST MUSIC - MOBILE APP DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+  body {
+    background: #070d0a;
+    padding-bottom: 25px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 18, 12, 0.97);
+    backdrop-filter: blur(15px);
+    padding: 17px;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid #20e68a;
+  }
+
+  .topbar h1 {
+    font-size: 27px;
+    letter-spacing: 4px;
+  }
+
+  .hero {
+    min-height: 190px;
+    margin: 18px 0;
+    padding: 25px 20px;
+    border-radius: 20px;
+    background: linear-gradient(
+      135deg,
+      #123c27,
+      #07130c,
+      #10472c
+    );
+  }
+
+  .hero h2 {
+    font-size: 30px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  #online-banjara {
+    padding: 10px 0;
+  }
+
+  #online-banjara h2 {
+    font-size: 22px;
+    margin: 18px 0;
+  }
+
+  .search-row {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .search-row input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 15px;
+  }
+
+  .search-row button {
+    border-radius: 30px;
+    padding: 12px 17px;
+  }
+
+  .music-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .music-buttons button {
+    padding: 12px 5px;
+    font-size: 12px;
+    border-radius: 25px;
+  }
+
+  #youtubePlayerWrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto 12px;
+    border-radius: 15px;
+    border: 1px solid #20e68a;
+    box-shadow: 0 0 20px #20e68a22;
+  }
+
+  #onlineNowPlaying {
+    background: #14251a;
+    border: 1px solid #245a39;
+    padding: 15px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .player-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .player-controls button {
+    min-width: 0;
+    padding: 13px 5px;
+    font-size: 12px;
+    border-radius: 25px;
+  }
+
+  .song-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .song-card {
+    background: linear-gradient(
+      145deg,
+      #192b20,
+      #0c1710
+    );
+    border: 1px solid #28583a;
+    border-radius: 15px;
+    padding: 9px;
+  }
+
+  .song-thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 11px;
+  }
+
+  .song-info h4 {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .song-info p {
+    font-size: 11px;
+  }
+
+  .song-card button {
+    padding: 10px 5px;
+    font-size: 12px;
+    border-radius: 20px;
+  }
+
+  footer {
+    padding: 25px 10px;
+    font-size: 12px;
+  }
+}
