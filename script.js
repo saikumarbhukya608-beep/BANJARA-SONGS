@@ -454,3 +454,61 @@ renderLibrary();
 loadYouTubeAPI();
 
 console.log("ST Music Loaded Successfully!");
+
+// ST MUSIC VOICE SEARCH
+
+const voiceBtn = document.getElementById("voiceSearchBtn");
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "te-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  voiceBtn.addEventListener("click", () => {
+
+    recognition.start();
+
+    voiceBtn.textContent = "🎙️ Listening...";
+    voiceBtn.classList.add("listening");
+
+  });
+
+  recognition.onresult = (event) => {
+
+    const voiceText =
+      event.results[0][0].transcript;
+
+    queryInput.value = voiceText;
+
+    voiceBtn.textContent = "🎤 Voice";
+    voiceBtn.classList.remove("listening");
+
+    searchSongs();
+
+  };
+
+  recognition.onend = () => {
+    voiceBtn.textContent = "🎤 Voice";
+    voiceBtn.classList.remove("listening");
+  };
+
+  recognition.onerror = () => {
+    statusText.textContent =
+      "Voice Search Error. Please try again.";
+  };
+
+} else {
+
+  voiceBtn.disabled = true;
+
+  statusText.textContent =
+    "Voice Search is not supported in this browser.";
+
+}
