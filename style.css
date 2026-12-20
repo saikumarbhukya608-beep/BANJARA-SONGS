@@ -27,6 +27,16 @@ body {
   min-height: 100vh;
 }
 
+.developer-name {
+  text-align: center;
+  color: #00ff99;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 12px 0;
+  text-shadow: 0 0 10px #00ff99;
+}
+
 /* HEADER */
 
 .topbar {
