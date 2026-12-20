@@ -140,12 +140,17 @@ async function searchSongs() {
 
       const data = await response.json();
 
-      results = data
-        .filter(item =>
-          item.type === "video" &&
-          item.videoId &&
-          item.title
-        )
+     results = data
+  .filter(item =>
+    item.type === "video" &&
+    item.videoId &&
+    item.title
+  )
+  .filter(item =>
+    /banjara|lambadi|gor|gorboli|tanda|sevalal/i.test(
+      item.title + " " + (item.author || "")
+    )
+  )
         .map(item => ({
           id: item.videoId,
           title: item.title,
