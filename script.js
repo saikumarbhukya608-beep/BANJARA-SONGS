@@ -1,12 +1,3 @@
-const songs = [
-  {
-    title: "Banjara Traditional Song",
-    artist: "Banjara Folk Music",
-    language: "Lambadi",
-    file: "songs/mp3.mpeg",
-    symbol: "✺"
-  }
-];
 
 const audio = document.getElementById("audioPlayer");
 const songGrid = document.getElementById("songGrid");
