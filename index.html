@@ -1,279 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101010">
-
-    <title>ST Music — Banjara Songs</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d0b">
+  <title>ST Music - Banjara Songs</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">ST</span>
+      <div>
+        <h1>ST MUSIC</h1>
+        <p>BANJARA SONGS</p>
+      </div>
+    </div>
+    <a href="#online-banjara" class="menu-link">Music</a>
+  </header>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+  <main class="container">
 
-        <a class="brand" href="#home">
-            <span class="brand-mark">♫</span>
-            <span>ST <b>Music</b></span>
-        </a>
+    <section class="hero">
+      <p class="tag">WELCOME TO ST MUSIC</p>
+      <h2>Discover Banjara Music</h2>
+      <p>New and Old Banjara & Lambadi Songs</p>
+      <a href="#online-banjara" class="hero-btn">Explore Songs</a>
+    </section>
 
-        <nav class="main-nav" aria-label="Main navigation">
+    <section class="music-section" id="online-banjara">
 
-            <a class="nav-link active" href="#home">
-                <span>⌂</span> Home
-            </a>
+      <div class="section-heading">
+        <div>
+          <p class="tag">ONLINE MUSIC</p>
+          <h2>🎵 Banjara Songs</h2>
+          <p>Discover up to 200 latest songs</p>
+        </div>
+      </div>
 
-            <a class="nav-link" href="#online-banjara">
-                <span>⌕</span> Search
-            </a>
+      <div class="api-box">
+        <label for="youtubeApiKey">YouTube API Key</label>
 
-            <a class="nav-link" href="#library">
-                <span>▤</span> Your Library
-            </a>
+        <div class="search-row">
+          <input
+            type="password"
+            id="youtubeApiKey"
+            placeholder="Enter YouTube API Key"
+          >
+          <button id="saveApiKeyBtn">Save Key</button>
+        </div>
+      </div>
 
-        </nav>
+      <div class="search-box">
+        <label for="onlineQuery">Search Songs</label>
 
-        <div class="sidebar-label">YOUR COLLECTION</div>
+        <div class="search-row">
+          <input
+            type="search"
+            id="onlineQuery"
+            placeholder="New Banjara Songs..."
+            value="New Banjara Lambadi Songs"
+          >
+          <button id="searchOnlineBtn">Search</button>
+        </div>
+      </div>
 
-        <div class="side-playlists" id="sidePlaylists">
-            <a class="side-playlist" href="#online-banjara">
-                Lambadi / Banjara
-            </a>
+      <p id="onlineStatus" class="status">
+        Enter API key and search songs.
+      </p>
+
+      <div class="controls">
+        <button id="playAllOnlineBtn">▶ Play All</button>
+        <button id="addAllOnlineBtn">♡ Add All</button>
+        <button id="refreshOnlineBtn">↻ Refresh</button>
+      </div>
+
+      <div class="player-box">
+        <h3>🎧 Now Playing</h3>
+        <p id="onlineNowPlaying">No song selected</p>
+
+        <div id="youtubePlayerWrap" hidden>
+          <div id="youtubePlayer"></div>
         </div>
 
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content" id="home">
-
-        <!-- TOP BAR -->
-        <header class="topbar">
-
-            <div class="history-buttons">
-
-                <button class="round-btn"
-                    aria-label="Back"
-                    onclick="history.back()">‹</button>
-
-                <button class="round-btn"
-                    aria-label="Forward"
-                    onclick="history.forward()">›</button>
-
-            </div>
-
-            <div class="topbar-right">
-
-                <span class="topbar-label">
-                    Developed by Sai Kumar
-                </span>
-
-                <span class="profile-dot">ST</span>
-
-            </div>
-
-        </header>
-
-        <!-- WELCOME -->
-        <section class="welcome-section">
-
-            <p class="eyebrow">
-                BANJARA MUSIC • CULTURE • HERITAGE
-            </p>
-
-            <h1>
-                Banjara <span>Songs</span>
-            </h1>
-
-            <p>Listen to your favourite Banjara and Lambadi songs online.</p>
-
-        </section>
-
-        <!-- LANGUAGE LIBRARY -->
-        <section class="section-block" id="library">
-
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">YOUR MUSIC</p>
-                    <h2>Music Collection</h2>
-                </div>
-            </div>
-
-            <div class="language-grid" id="languageGrid">
-
-                <a class="language-tile tile-lambadi"
-                   href="#online-banjara">
-
-                    <span class="tile-symbol">✺</span>
-                    <span>Lambadi</span>
-                    <small>Explore songs</small>
-
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- ONLINE BANJARA SONGS -->
-        <section class="section-block online-banjara"
-                 id="online-banjara">
-
-            <div class="section-heading">
-
-                <div>
-                    <p class="eyebrow">STREAM ONLINE</p>
-                    <h2>Online Banjara Songs</h2>
-
-                    <p class="online-note">
-                        Search and listen to Banjara / Lambadi songs on YouTube.
-                    </p>
-                </div>
-
-            </div>
-
-            <!-- YOUTUBE API KEY -->
-            <div class="online-search-row">
-
-                <input
-                    id="youtubeApiKey"
-                    type="password"
-                    placeholder="Paste YouTube Data API key"
-                    aria-label="YouTube API key">
-
-                <button id="saveApiKeyBtn" type="button">
-                    Save Key
-                </button>
-
-            </div>
-
-            <!-- SEARCH -->
-            <div class="online-search-row">
-
-                <input
-                    id="onlineQuery"
-                    type="search"
-                    placeholder="Search Banjara / Lambadi songs..."
-                    aria-label="Search online songs">
-
-                <button id="searchOnlineBtn" type="button">
-                    Search Songs
-                </button>
-
-            </div>
-
-            <!-- ONLINE ACTIONS -->
-            <div class="online-actions">
-
-                <button id="playAllOnlineBtn" type="button">
-                    ▶ Play All
-                </button>
-
-                <button id="addAllOnlineBtn" type="button">
-                    ♥ Add All to Library
-                </button>
-
-                <button id="refreshOnlineBtn" type="button">
-                    ↻ Refresh New Songs
-                </button>
-
-            </div>
-
-            <!-- STATUS -->
-            <p class="online-help" id="onlineStatus">
-                Enter your YouTube API key to search Banjara songs.
-            </p>
-
-            <!-- NOW PLAYING -->
-            <div class="online-now-playing"
-                 id="onlineNowPlaying">
-                No song selected
-            </div>
-
-            <!-- ONLINE CONTROLS -->
-            <div class="online-player-controls">
-
-                <button id="onlinePrevBtn"
-                        type="button"
-                        aria-label="Previous song">
-                    |◀
-                </button>
-
-                <button id="onlinePlayPauseBtn"
-                        type="button"
-                        aria-label="Play or pause">
-                    ▶ / Ⅱ
-                </button>
-
-                <button id="onlineNextBtn"
-                        type="button"
-                        aria-label="Next song">
-                    ▶|
-                </button>
-
-                <button id="onlineShuffleBtn"
-                        type="button"
-                        aria-pressed="false">
-                    🔀 Shuffle
-                </button>
-
-                <button id="onlineRepeatBtn"
-                        type="button"
-                        aria-pressed="false">
-                    🔁 Repeat
-                </button>
-
-            </div>
-
-            <!-- YOUTUBE PLAYER -->
-            <div class="youtube-player-wrap"
-                 id="youtubePlayerWrap"
-                 hidden>
-
-                <div id="youtubePlayer"></div>
-
-            </div>
-
-            <!-- SEARCH RESULTS -->
-            <h3 class="online-subheading">
-                New Banjara Songs
-            </h3>
-
-            <div class="online-song-grid"
-                 id="onlineSongGrid"></div>
-
-            <!-- SAVED SONGS -->
-            <h3 class="online-subheading">
-                Your Online Library
-            </h3>
-
-            <div class="online-song-grid"
-                 id="onlineLibraryGrid"></div>
-
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="footer">
-
-            <p>
-                © 2026 ST Music | Banjara Songs
-            </p>
-
-            <p>
-                Developed by Sai Kumar
-            </p>
-
-        </footer>
-
-    </main>
-
-</div>
-
-<!-- JAVASCRIPT -->
-<script src="script.js"></script>
-
+        <div class="player-controls">
+          <button id="onlinePrevBtn" aria-label="Previous">⏮</button>
+          <button id="onlinePlayPauseBtn" aria-label="Play or pause">▶ / ⏸</button>
+          <button id="onlineNextBtn" aria-label="Next">⏭</button>
+          <button id="onlineShuffleBtn">🔀 Shuffle</button>
+          <button id="onlineRepeatBtn">🔁 Repeat</button>
+        </div>
+      </div>
+
+      <div class="songs-heading">
+        <h3>🔥 Latest Songs</h3>
+        <span>Up to 200</span>
+      </div>
+
+      <div id="onlineSongGrid" class="song-grid">
+        Search to load songs.
+      </div>
+
+      <div class="songs-heading library-heading">
+        <h3>❤️ My Online Library</h3>
+      </div>
+
+      <div id="onlineLibraryGrid" class="song-grid">
+        Your library is empty.
+      </div>
+
+    </section>
+
+    <footer>
+      <h3>ST MUSIC</h3>
+      <p>Enjoy Banjara & Lambadi Music</p>
+      <p>© 2026 ST Music. All Rights Reserved.</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
