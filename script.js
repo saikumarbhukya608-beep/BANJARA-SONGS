@@ -175,9 +175,9 @@ async function searchSongs() {
     songs = results.slice(0, 200);
     renderSongs();
 
-    statusText.textContent = songs.length
-      ? `${songs.length} songs found`
-      : "No songs found. Try another search.";
+   statusText.textContent = songs.length
+  ? ""
+  : "No songs found. Try another search.";
   } else {
     statusText.textContent =
       "Search servers unavailable. Please try again later.";
