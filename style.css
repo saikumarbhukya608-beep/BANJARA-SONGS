@@ -550,3 +550,25 @@ footer {
     font-size: 12px;
   }
 }
+
+#voiceSearchBtn {
+  background: #00d6a0;
+  color: #000;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#voiceSearchBtn.listening {
+  background: red;
+  color: white;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
