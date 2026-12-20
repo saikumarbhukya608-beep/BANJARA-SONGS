@@ -27,16 +27,6 @@ body {
   min-height: 100vh;
 }
 
-.developer-name {
-  text-align: center;
-  color: #00ff99;
-  font-size: 15px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  padding: 12px 0;
-  text-shadow: 0 0 10px #00ff99;
-}
-
 /* HEADER */
 
 .topbar {
@@ -542,6 +532,18 @@ footer {
     font-size: 12px;
     border-radius: 20px;
   }
+   .developer-name {
+  width: 100%;
+  display: block;
+  text-align: center;
+  color: #00ff99;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 12px 0;
+  margin: 0 auto;
+  text-shadow: 0 0 10px #00ff99;
+}
 
   footer {
     padding: 25px 10px;
