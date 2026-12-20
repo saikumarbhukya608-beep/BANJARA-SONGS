@@ -23,10 +23,10 @@ const shuffleBtn = $("onlineShuffleBtn");
 const repeatBtn = $("onlineRepeatBtn");
 
 const SERVERS = [
-  "https://inv.nadeko.net",
   "https://invidious.nerdvpn.de",
-  "https://invidious.privacyredirect.com",
-  "https://invidious.tiekoetter.com"
+  "https://yt.chocolatemoo53.com",
+  "https://invidious.tiekoetter.com",
+  "https://inv.nadeko.net"
 ];
 
 let songs = [];
