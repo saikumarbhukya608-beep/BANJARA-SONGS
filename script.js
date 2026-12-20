@@ -1,573 +1,548 @@
 // ==========================================
-// ST MUSIC - BANJARA SONGS
-// NEW + OLD SONGS
-// UP TO 200 RESULTS
-// DAILY AUTO REFRESH
+// ST MUSIC - BANJARA MUSIC PLAYER
+// YouTube API | Auto Play | Load More
 // ==========================================
 
 const $ = id => document.getElementById(id);
 
-const ytKeyInput = $("youtubeApiKey");
-const saveApiKeyBtn = $("saveApiKeyBtn");
-const searchOnlineBtn = $("searchOnlineBtn");
-const onlineQuery = $("onlineQuery");
-const onlineStatus = $("onlineStatus");
-const onlineSongGrid = $("onlineSongGrid");
-const onlineLibraryGrid = $("onlineLibraryGrid");
-const youtubePlayerWrap = $("youtubePlayerWrap");
-const onlineNowPlaying = $("onlineNowPlaying");
+const apiInput = $("youtubeApiKey");
+const saveKeyBtn = $("saveApiKeyBtn");
+const queryInput = $("onlineQuery");
+const searchBtn = $("searchOnlineBtn");
+const loadMoreBtn = $("loadMoreOnlineBtn");
 
-const API_KEY = "stMusicYouTubeApiKey";
-const LIBRARY_KEY = "stMusicBanjaraOnlineLibrary";
+const statusText = $("onlineStatus");
+const songGrid = $("onlineSongGrid");
+const libraryGrid = $("onlineLibraryGrid");
 
-const MAX_SONGS = 200;
-const MAX_PAGES = 4;
+const playAllBtn = $("playAllOnlineBtn");
+const addAllBtn = $("addAllOnlineBtn");
+const refreshBtn = $("refreshOnlineBtn");
 
-let onlineSongs = [];
-let onlineQueue = [];
-let onlineIndex = -1;
+const nowPlaying = $("onlineNowPlaying");
+const prevBtn = $("onlinePrevBtn");
+const playPauseBtn = $("onlinePlayPauseBtn");
+const nextBtn = $("onlineNextBtn");
+const shuffleBtn = $("onlineShuffleBtn");
+const repeatBtn = $("onlineRepeatBtn");
 
-let onlineShuffle = false;
-let onlineRepeat = false;
+const playerWrap = $("youtubePlayerWrap");
 
-let ytPlayer = null;
-let ytApiReady = false;
+let apiKey = localStorage.getItem("stMusicApiKey") || "";
+let songs = [];
+let library = JSON.parse(localStorage.getItem("stMusicLibrary") || "[]");
+
+let nextPageToken = "";
+let currentQuery = "";
+let queue = [];
+let currentIndex = -1;
+
+let player = null;
+let playerReady = false;
 let pendingVideoId = null;
-let searchInProgress = false;
 
-// ==========================================
-// LOAD SAVED API KEY
-// ==========================================
+let loading = false;
+let shuffleOn = false;
+let repeatMode = 0; // 0 OFF, 1 ALL, 2 ONE
 
-if (ytKeyInput) {
-  ytKeyInput.value = localStorage.getItem(API_KEY) || "";
+const seenIds = new Set();
+
+if (apiInput) apiInput.value = apiKey;
+
+function status(message) {
+  if (statusText) statusText.textContent = message;
 }
 
 // ==========================================
-// YOUTUBE IFRAME API
+// SAVE API KEY
 // ==========================================
 
-(function loadYouTubeAPI() {
-  if (
-    document.querySelector(
-      'script[src="https://www.youtube.com/iframe_api"]'
-    )
-  ) return;
+saveKeyBtn?.addEventListener("click", () => {
+  const key = apiInput.value.trim();
+
+  if (!key) {
+    status("Please enter YouTube API Key.");
+    return;
+  }
+
+  apiKey = key;
+  localStorage.setItem("stMusicApiKey", key);
+  status("YouTube API Key saved successfully!");
+});
+
+// ==========================================
+// YOUTUBE IFRAME PLAYER
+// ==========================================
+
+function loadYouTubeAPI() {
+  if (window.YT?.Player) {
+    createPlayer();
+    return;
+  }
+
+  if (document.getElementById("youtube-iframe-api")) return;
 
   const script = document.createElement("script");
+  script.id = "youtube-iframe-api";
   script.src = "https://www.youtube.com/iframe_api";
   document.head.appendChild(script);
-})();
+}
 
-window.onYouTubeIframeAPIReady = function () {
-  ytApiReady = true;
+window.onYouTubeIframeAPIReady = createPlayer;
 
-  ytPlayer = new YT.Player("youtubePlayer", {
+function createPlayer() {
+  if (player || !window.YT?.Player) return;
+
+  player = new YT.Player("youtubePlayer", {
     width: "100%",
-    height: "220",
+    height: "315",
     videoId: "",
     playerVars: {
+      autoplay: 1,
+      controls: 1,
       playsinline: 1,
       rel: 0
     },
-
     events: {
       onReady: () => {
+        playerReady = true;
+
         if (pendingVideoId) {
-          startYouTubeVideo(pendingVideoId);
+          player.loadVideoById(pendingVideoId);
+          pendingVideoId = null;
         }
       },
-
       onStateChange: event => {
+        if (event.data === YT.PlayerState.PLAYING) {
+          if (playPauseBtn) playPauseBtn.textContent = "⏸ Pause";
+        }
+
+        if (event.data === YT.PlayerState.PAUSED) {
+          if (playPauseBtn) playPauseBtn.textContent = "▶ Play";
+        }
+
         if (event.data === YT.PlayerState.ENDED) {
-          if (onlineRepeat) {
-            playOnlineIndex(onlineIndex);
+          if (repeatMode === 2) {
+            playSong(currentIndex);
           } else {
-            playNextOnline();
+            playNext();
           }
         }
       },
-
       onError: () => {
-        onlineStatus.textContent =
-          "Song unavailable. Try another song.";
+        status("This song cannot be played. Trying next song...");
+        setTimeout(playNext, 1200);
       }
     }
   });
-};
+}
+
+loadYouTubeAPI();
+
+// ==========================================
+// SEARCH SONGS
+// ==========================================
+
+async function searchSongs(reset = true) {
+  if (loading) return;
+
+  if (!apiKey) {
+    status("Please enter and save your YouTube API Key.");
+    return;
+  }
+
+  const query = queryInput.value.trim();
+
+  if (!query) {
+    status("Enter a song name to search.");
+    return;
+  }
+
+  if (reset) {
+    songs = [];
+    queue = [];
+    currentIndex = -1;
+    nextPageToken = "";
+    seenIds.clear();
+    currentQuery = query;
+  }
+
+  loading = true;
+  searchBtn.disabled = true;
+  if (loadMoreBtn) loadMoreBtn.disabled = true;
+
+  status("Searching songs...");
+
+  try {
+    await fetchSongs(reset ? "" : nextPageToken);
+
+    if (reset && songs.length > 0) {
+      queue = songs;
+      currentIndex = 0;
+
+      // Try to play the first result automatically.
+      playSong(0);
+    }
+  } catch (error) {
+    console.error(error);
+    status("Error: " + error.message);
+  } finally {
+    loading = false;
+    searchBtn.disabled = false;
+    updateLoadMore();
+  }
+}
+
+// ==========================================
+// FETCH YOUTUBE PAGE (50 SONGS)
+// ==========================================
+
+async function fetchSongs(pageToken = "") {
+  const params = new URLSearchParams({
+    part: "snippet",
+    type: "video",
+    q: currentQuery,
+    maxResults: "50",
+    order: "date",
+    regionCode: "IN",
+    safeSearch: "strict",
+    videoEmbeddable: "true",
+    key: apiKey
+  });
+
+  if (pageToken) params.set("pageToken", pageToken);
+
+  const response = await fetch(
+    "https://www.googleapis.com/youtube/v3/search?" + params
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || data.error) {
+    throw new Error(data.error?.message || "YouTube search failed.");
+  }
+
+  const newSongs = [];
+
+  (data.items || []).forEach(item => {
+    const id = item.id?.videoId;
+
+    if (!id || seenIds.has(id)) return;
+
+    seenIds.add(id);
+
+    newSongs.push({
+      id,
+      title: item.snippet?.title || "Unknown Song",
+      channel: item.snippet?.channelTitle || "Unknown Artist",
+      thumbnail:
+        item.snippet?.thumbnails?.high?.url ||
+        item.snippet?.thumbnails?.medium?.url ||
+        ""
+    });
+  });
+
+  songs.push(...newSongs);
+  nextPageToken = data.nextPageToken || "";
+
+  renderSongs();
+
+  status(
+    songs.length + " songs loaded. " +
+    (nextPageToken ? "You can load more songs." : "No more results available.")
+  );
+}
+
+// ==========================================
+// LOAD MORE SONGS
+// ==========================================
+
+loadMoreBtn?.addEventListener("click", async () => {
+  if (!nextPageToken || loading) return;
+
+  loading = true;
+  loadMoreBtn.disabled = true;
+  loadMoreBtn.textContent = "Loading...";
+
+  try {
+    await fetchSongs(nextPageToken);
+  } catch (error) {
+    status("Could not load more: " + error.message);
+  } finally {
+    loading = false;
+    updateLoadMore();
+  }
+});
+
+function updateLoadMore() {
+  if (!loadMoreBtn) return;
+
+  loadMoreBtn.disabled = loading || !nextPageToken;
+  loadMoreBtn.textContent = nextPageToken
+    ? "Load More Songs"
+    : "No More Songs";
+}
+
+// ==========================================
+// DISPLAY SONGS
+// ==========================================
+
+function renderSongs() {
+  songGrid.innerHTML = "";
+
+  if (!songs.length) {
+    songGrid.textContent = "No songs found.";
+    return;
+  }
+
+  songs.forEach((song, index) => {
+    const card = document.createElement("article");
+    card.className = "song-card";
+
+    const img = document.createElement("img");
+    img.src = song.thumbnail;
+    img.alt = song.title;
+    img.loading = "lazy";
+
+    const title = document.createElement("h3");
+    title.textContent = song.title;
+
+    const artist = document.createElement("p");
+    artist.textContent = song.channel;
+
+    const play = document.createElement("button");
+    play.textContent = "▶ Play";
+    play.onclick = () => {
+      queue = songs;
+      playSong(index);
+    };
+
+    const add = document.createElement("button");
+    add.textContent = "♡ Add";
+    add.onclick = () => addToLibrary(song);
+
+    card.append(img, title, artist, play, add);
+    songGrid.appendChild(card);
+  });
+}
+
+// ==========================================
+// PLAY SONG
+// ==========================================
+
+function playSong(index) {
+  if (!queue.length || index < 0 || index >= queue.length) return;
+
+  currentIndex = index;
+  const song = queue[index];
+
+  if (playerWrap) {
+    playerWrap.hidden = false;
+  }
+
+  if (nowPlaying) {
+    nowPlaying.textContent = "Now Playing: " + song.title;
+  }
+
+  if (playerReady && player) {
+    player.loadVideoById(song.id);
+  } else {
+    pendingVideoId = song.id;
+    status("YouTube player is loading. Please wait...");
+  }
+}
+
+// ==========================================
+// PLAY ALL
+// ==========================================
+
+playAllBtn?.addEventListener("click", () => {
+  if (!songs.length) {
+    status("Search songs first.");
+    return;
+  }
+
+  queue = songs;
+  shuffleOn = false;
+  playSong(0);
+});
+
+// ==========================================
+// NEXT / PREVIOUS
+// ==========================================
+
+function playNext() {
+  if (!queue.length) return;
+
+  let next;
+
+  if (shuffleOn && queue.length > 1) {
+    do {
+      next = Math.floor(Math.random() * queue.length);
+    } while (next === currentIndex);
+  } else {
+    next = currentIndex + 1;
+  }
+
+  if (next >= queue.length) {
+    if (repeatMode === 1) next = 0;
+    else {
+      status("Playlist finished.");
+      return;
+    }
+  }
+
+  playSong(next);
+}
+
+function playPrevious() {
+  if (!queue.length) return;
+
+  let previous = currentIndex - 1;
+  if (previous < 0) previous = queue.length - 1;
+
+  playSong(previous);
+}
+
+nextBtn?.addEventListener("click", playNext);
+prevBtn?.addEventListener("click", playPrevious);
+
+// ==========================================
+// PLAY / PAUSE
+// ==========================================
+
+playPauseBtn?.addEventListener("click", () => {
+  if (!playerReady || !player) return;
+
+  const state = player.getPlayerState();
+
+  if (state === YT.PlayerState.PLAYING) {
+    player.pauseVideo();
+  } else {
+    player.playVideo();
+  }
+});
+
+// ==========================================
+// SHUFFLE
+// ==========================================
+
+shuffleBtn?.addEventListener("click", () => {
+  shuffleOn = !shuffleOn;
+  shuffleBtn.textContent = shuffleOn
+    ? "🔀 Shuffle ON"
+    : "🔀 Shuffle";
+});
+
+// ==========================================
+// REPEAT
+// ==========================================
+
+repeatBtn?.addEventListener("click", () => {
+  repeatMode = (repeatMode + 1) % 3;
+
+  repeatBtn.textContent = [
+    "🔁 Repeat OFF",
+    "🔁 Repeat ALL",
+    "🔂 Repeat ONE"
+  ][repeatMode];
+});
 
 // ==========================================
 // LIBRARY
 // ==========================================
 
-function getOnlineLibrary() {
-  try {
-    return JSON.parse(
-      localStorage.getItem(LIBRARY_KEY) || "[]"
-    );
-  } catch {
-    return [];
-  }
+function saveLibrary() {
+  localStorage.setItem("stMusicLibrary", JSON.stringify(library));
 }
 
-function saveOnlineLibrary(items) {
-  localStorage.setItem(
-    LIBRARY_KEY,
-    JSON.stringify(items)
-  );
-
-  renderOnlineLibrary();
-}
-
-function addToOnlineLibrary(item) {
-  const saved = getOnlineLibrary();
-
-  const exists = saved.some(
-    song => song.id.videoId === item.id.videoId
-  );
-
-  if (exists) {
-    onlineStatus.textContent = "Song already saved.";
+function addToLibrary(song) {
+  if (library.some(item => item.id === song.id)) {
+    status("Song already exists in your library.");
     return;
   }
 
-  saved.push(item);
-  saveOnlineLibrary(saved);
-
-  onlineStatus.textContent = "Song added to library!";
+  library.push(song);
+  saveLibrary();
+  renderLibrary();
+  status("Song added to your library.");
 }
 
-function addAllOnlineSongs() {
-  const saved = getOnlineLibrary();
+addAllBtn?.addEventListener("click", () => {
+  let added = 0;
 
-  const ids = new Set(
-    saved.map(song => song.id.videoId)
-  );
-
-  onlineSongs.forEach(song => {
-    if (!ids.has(song.id.videoId)) {
-      saved.push(song);
-      ids.add(song.id.videoId);
+  songs.forEach(song => {
+    if (!library.some(item => item.id === song.id)) {
+      library.push(song);
+      added++;
     }
   });
 
-  saveOnlineLibrary(saved);
+  saveLibrary();
+  renderLibrary();
+  status(added + " songs added to your library.");
+});
 
-  onlineStatus.textContent =
-    "All available songs added to library!";
-}
+function renderLibrary() {
+  if (!libraryGrid) return;
 
-// ==========================================
-// SONG CARD
-// ==========================================
+  libraryGrid.innerHTML = "";
 
-function makeOnlineCard(item, inLibrary = false) {
-  const card = document.createElement("article");
-  card.className = "online-song-card";
-
-  const img = document.createElement("img");
-
-  img.src =
-    item.snippet?.thumbnails?.medium?.url || "";
-
-  img.alt = item.snippet?.title || "Banjara Song";
-
-  const title = document.createElement("h3");
-  title.textContent =
-    item.snippet?.title || "Banjara Song";
-
-  const channel = document.createElement("p");
-  channel.textContent =
-    item.snippet?.channelTitle || "YouTube";
-
-  const actions = document.createElement("div");
-  actions.className = "online-card-actions";
-
-  const play = document.createElement("button");
-  play.type = "button";
-  play.textContent = "▶ Play";
-
-  play.addEventListener("click", event => {
-    event.stopPropagation();
-
-    onlineQueue = inLibrary
-      ? getOnlineLibrary()
-      : onlineSongs;
-
-    onlineIndex = onlineQueue.findIndex(
-      song => song.id.videoId === item.id.videoId
-    );
-
-    playOnlineIndex(onlineIndex);
-  });
-
-  const add = document.createElement("button");
-  add.type = "button";
-
-  add.textContent = inLibrary
-    ? "♥ Saved"
-    : "♡ Add";
-
-  add.disabled = inLibrary;
-
-  add.addEventListener("click", event => {
-    event.stopPropagation();
-    addToOnlineLibrary(item);
-  });
-
-  actions.append(play, add);
-  card.append(img, title, channel, actions);
-
-  return card;
-}
-
-// ==========================================
-// RENDER SONGS
-// ==========================================
-
-function renderOnlineSongs() {
-  onlineSongGrid.innerHTML = "";
-
-  if (!onlineSongs.length) {
-    onlineSongGrid.textContent = "No songs found.";
+  if (!library.length) {
+    libraryGrid.textContent = "Your library is empty.";
     return;
   }
 
-  onlineSongs.forEach(song => {
-    onlineSongGrid.appendChild(
-      makeOnlineCard(song)
-    );
-  });
-}
+  library.forEach((song, index) => {
+    const card = document.createElement("article");
+    card.className = "song-card";
 
-function renderOnlineLibrary() {
-  const saved = getOnlineLibrary();
+    const img = document.createElement("img");
+    img.src = song.thumbnail || "";
+    img.alt = song.title;
 
-  onlineLibraryGrid.innerHTML = "";
+    const title = document.createElement("h3");
+    title.textContent = song.title;
 
-  if (!saved.length) {
-    onlineLibraryGrid.textContent =
-      "Your online library is empty.";
-    return;
-  }
+    const artist = document.createElement("p");
+    artist.textContent = song.channel || "";
 
-  saved.forEach(song => {
-    onlineLibraryGrid.appendChild(
-      makeOnlineCard(song, true)
-    );
+    const play = document.createElement("button");
+    play.textContent = "▶ Play";
+    play.onclick = () => {
+      queue = library;
+      playSong(index);
+    };
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+    remove.onclick = () => {
+      library.splice(index, 1);
+      saveLibrary();
+      renderLibrary();
+    };
+
+    card.append(img, title, artist, play, remove);
+    libraryGrid.appendChild(card);
   });
 }
 
 // ==========================================
-// SEARCH UP TO 200 SONGS
+// SEARCH / REFRESH
 // ==========================================
 
-async function searchOnlineSongs(forceRefresh = false) {
-  if (searchInProgress) return;
+searchBtn?.addEventListener("click", () => searchSongs(true));
 
-  const key = (
-    ytKeyInput?.value ||
-    localStorage.getItem(API_KEY) ||
-    ""
-  ).trim();
-
-  if (!key) {
-    onlineStatus.textContent =
-      "Please enter YouTube API key.";
-
-    ytKeyInput?.focus();
-    return;
-  }
-
-  const query = (
-    onlineQuery.value ||
-    "New Banjara Songs"
-  ).trim();
-
-  const cacheKey =
-    "stMusicCache_" + encodeURIComponent(query);
-
-  const dateKey =
-    "stMusicDate_" + encodeURIComponent(query);
-
-  const today = new Date().toISOString().slice(0, 10);
-
-  // DAILY CACHE
-  if (!forceRefresh) {
-    const cached = localStorage.getItem(cacheKey);
-    const lastDate = localStorage.getItem(dateKey);
-
-    if (cached && lastDate === today) {
-      try {
-        onlineSongs = JSON.parse(cached);
-
-        renderOnlineSongs();
-
-        onlineStatus.textContent =
-          onlineSongs.length +
-          " songs loaded from today's collection.";
-
-        return;
-      } catch {}
-    }
-  }
-
-  searchInProgress = true;
-
-  onlineSongs = [];
-
-  onlineStatus.textContent =
-    "Searching new Banjara songs...";
-
-  onlineSongGrid.textContent = "Loading songs...";
-
-  const allSongs = [];
-  const seen = new Set();
-
-  let nextPageToken = "";
-
-  try {
-    for (let page = 0; page < MAX_PAGES; page++) {
-      const params = new URLSearchParams({
-        part: "snippet",
-        type: "video",
-        maxResults: "50",
-        q: query,
-        key: key,
-        regionCode: "IN",
-        safeSearch: "strict",
-        videoEmbeddable: "true",
-        order: "date"
-      });
-
-      if (nextPageToken) {
-        params.set("pageToken", nextPageToken);
-      }
-
-      const url =
-        "https://www.googleapis.com/youtube/v3/search?" +
-        params.toString();
-
-      const response = await fetch(url);
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.error?.message || "YouTube API error"
-        );
-      }
-
-      (data.items || []).forEach(item => {
-        const id = item.id?.videoId;
-
-        if (
-          id &&
-          item.snippet &&
-          !seen.has(id)
-        ) {
-          seen.add(id);
-          allSongs.push(item);
-        }
-      });
-
-      nextPageToken = data.nextPageToken || "";
-
-      onlineStatus.textContent =
-        "Searching... " + allSongs.length + " songs found";
-
-      if (!nextPageToken) break;
-    }
-
-    onlineSongs = allSongs.slice(0, MAX_SONGS);
-
-    localStorage.setItem(
-      cacheKey,
-      JSON.stringify(onlineSongs)
-    );
-
-    localStorage.setItem(dateKey, today);
-
-    renderOnlineSongs();
-
-    onlineStatus.textContent =
-      onlineSongs.length +
-      " songs found successfully!";
-
-  } catch (error) {
-    onlineStatus.textContent =
-      "Search failed: " + error.message;
-
-    renderOnlineSongs();
-
-  } finally {
-    searchInProgress = false;
-  }
-}
-
-// ==========================================
-// YOUTUBE PLAYBACK
-// ==========================================
-
-function startYouTubeVideo(videoId) {
-  if (!ytPlayer || !ytApiReady) {
-    pendingVideoId = videoId;
-    return;
-  }
-
-  pendingVideoId = null;
-
-  youtubePlayerWrap.hidden = false;
-
-  ytPlayer.loadVideoById(videoId);
-}
-
-function playOnlineIndex(index) {
-  if (
-    !onlineQueue.length ||
-    index < 0 ||
-    index >= onlineQueue.length
-  ) return;
-
-  onlineIndex = index;
-
-  const song = onlineQueue[index];
-
-  onlineNowPlaying.textContent =
-    "Now Playing: " + song.snippet.title;
-
-  startYouTubeVideo(song.id.videoId);
-}
-
-function playNextOnline() {
-  if (!onlineQueue.length) return;
-
-  let next = onlineIndex + 1;
-
-  if (onlineShuffle && onlineQueue.length > 1) {
-    do {
-      next = Math.floor(
-        Math.random() * onlineQueue.length
-      );
-    } while (next === onlineIndex);
-
-  } else if (next >= onlineQueue.length) {
-    if (!onlineRepeat) {
-      onlineNowPlaying.textContent =
-        "Playlist finished.";
-      return;
-    }
-
-    next = 0;
-  }
-
-  playOnlineIndex(next);
-}
-
-// ==========================================
-// BUTTON EVENTS
-// ==========================================
-
-if (saveApiKeyBtn) {
-  saveApiKeyBtn.addEventListener("click", () => {
-    const key = ytKeyInput.value.trim();
-
-    if (!key) {
-      onlineStatus.textContent =
-        "Enter API key first.";
-      return;
-    }
-
-    localStorage.setItem(API_KEY, key);
-
-    onlineStatus.textContent = "API key saved.";
-
-    searchOnlineSongs(true);
-  });
-}
-
-searchOnlineBtn.addEventListener("click", () => {
-  searchOnlineSongs(true);
+queryInput?.addEventListener("keydown", event => {
+  if (event.key === "Enter") searchSongs(true);
 });
 
-$("playAllOnlineBtn").addEventListener("click", () => {
-  if (!onlineSongs.length) {
-    onlineStatus.textContent = "Search songs first.";
-    return;
-  }
-
-  onlineQueue = onlineSongs;
-  playOnlineIndex(0);
-});
-
-$("addAllOnlineBtn").addEventListener(
-  "click",
-  addAllOnlineSongs
-);
-
-$("refreshOnlineBtn").addEventListener("click", () => {
-  searchOnlineSongs(true);
-});
-
-$("onlineNextBtn").addEventListener(
-  "click",
-  playNextOnline
-);
-
-$("onlinePrevBtn").addEventListener("click", () => {
-  if (onlineQueue.length) {
-    const previous =
-      (onlineIndex - 1 + onlineQueue.length) %
-      onlineQueue.length;
-
-    playOnlineIndex(previous);
-  }
-});
-
-$("onlinePlayPauseBtn").addEventListener("click", () => {
-  if (!ytPlayer || !ytApiReady) {
-    if (onlineSongs.length) {
-      onlineQueue = onlineSongs;
-      playOnlineIndex(
-        Math.max(0, onlineIndex)
-      );
-    }
-    return;
-  }
-
-  if (
-    ytPlayer.getPlayerState() ===
-    YT.PlayerState.PLAYING
-  ) {
-    ytPlayer.pauseVideo();
-  } else {
-    ytPlayer.playVideo();
-  }
-});
-
-$("onlineShuffleBtn").addEventListener("click", event => {
-  onlineShuffle = !onlineShuffle;
-
-  event.currentTarget.classList.toggle(
-    "enabled",
-    onlineShuffle
-  );
-});
-
-$("onlineRepeatBtn").addEventListener("click", event => {
-  onlineRepeat = !onlineRepeat;
-
-  event.currentTarget.classList.toggle(
-    "enabled",
-    onlineRepeat
-  );
-});
+refreshBtn?.addEventListener("click", () => searchSongs(true));
 
 // ==========================================
 // START
 // ==========================================
 
-renderOnlineLibrary();
-
-if (localStorage.getItem(API_KEY)) {
-  searchOnlineSongs(false);
-}
+renderLibrary();
+updateLoadMore();
+status("ST Music ready. Search Banjara songs!");
