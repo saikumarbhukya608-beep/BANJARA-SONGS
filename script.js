@@ -129,7 +129,7 @@ async function searchSongs() {
       const url =
         server +
         "/api/v1/search?q=" +
-        encodeURIComponent(query) +
+      encodeURIComponent(query + " Banjara Lambadi") +
         "&type=video&page=1&region=IN";
 
       const response = await fetch(url, {
