@@ -1,9 +1,3 @@
-// ==========================================
-// ST MUSIC - BANJARA SONGS
-// UP TO 200 NEW SONGS
-// DAILY AUTO REFRESH + ONLINE LIBRARY
-// ==========================================
-
 const $ = id => document.getElementById(id);
 
 const ytKeyInput = $("youtubeApiKey");
@@ -284,7 +278,7 @@ async function searchOnlineSongs(forceRefresh = false) {
   }
 
   onlineStatus.textContent =
-    "Searching new Banjara songs...";
+    " ";
 
   if (onlineSongGrid) {
     onlineSongGrid.innerHTML = "Loading songs...";
