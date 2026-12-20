@@ -1,391 +1,207 @@
-/* ==================================
-   ST MUSIC - BANJARA SONGS
-   GREEN + BLACK THEME
-================================== */
-
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
-  background: #080d0b;
-  color: #ffffff;
   font-family: Arial, sans-serif;
-  line-height: 1.6;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-  border: none;
+  background: #080d0b;
+  color: #fff;
 }
 
 .topbar {
-  width: 100%;
-  min-height: 75px;
-  padding: 12px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #101a14;
-  border-bottom: 1px solid #263b2d;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  background: #101d17;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #20c878;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.topbar h1 {
+  color: #20e68a;
+  font-size: 30px;
+  letter-spacing: 3px;
 }
 
-.logo {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  background: #16c768;
-  color: #06140b;
-  border-radius: 13px;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.brand h1 {
-  font-size: 21px;
+.topbar p {
+  color: #ddd;
+  margin-top: 5px;
   letter-spacing: 2px;
 }
 
-.brand p {
-  color: #16d879;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.menu-link {
-  text-decoration: none;
-  color: white;
-  background: #183d28;
-  padding: 9px 18px;
-  border-radius: 25px;
-}
-
-.container {
-  width: 100%;
-  max-width: 1200px;
+main {
+  width: 94%;
+  max-width: 1100px;
   margin: auto;
-  padding: 25px 20px;
 }
 
 .hero {
-  background: linear-gradient(135deg, #123b25, #07130c);
-  border: 1px solid #275b39;
-  padding: 55px 30px;
-  border-radius: 20px;
-  margin-bottom: 40px;
-}
-
-.tag {
-  color: #21e47b;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  text-align: center;
+  padding: 35px 10px;
+  background: linear-gradient(135deg, #102b20, #080d0b);
+  margin: 20px 0;
+  border-radius: 15px;
 }
 
 .hero h2 {
-  font-size: clamp(27px, 5vw, 45px);
-  margin: 12px 0;
+  color: #20e68a;
+  font-size: 30px;
 }
 
 .hero p {
-  color: #c3d3c8;
+  margin-top: 10px;
+  color: #ccc;
 }
 
-.hero-btn {
-  display: inline-block;
-  margin-top: 22px;
-  background: #16c768;
-  color: #06140b;
-  text-decoration: none;
-  padding: 12px 23px;
-  border-radius: 25px;
-  font-weight: bold;
+#online-banjara {
+  padding: 20px 0;
 }
 
-.music-section {
-  padding: 10px 0 40px;
-}
-
-.section-heading {
-  margin-bottom: 25px;
-}
-
-.section-heading h2 {
-  font-size: 29px;
-  margin: 5px 0;
-}
-
-.section-heading p:last-child {
-  color: #a3b5a8;
-}
-
-.api-box,
-.search-box {
-  background: #111b15;
-  border: 1px solid #273c2e;
-  padding: 18px;
-  border-radius: 14px;
-  margin-bottom: 18px;
-}
-
-.api-box label,
-.search-box label {
-  display: block;
-  color: #cce5d4;
-  font-size: 14px;
-  margin-bottom: 9px;
+#online-banjara h2,
+#online-banjara h3 {
+  color: #20e68a;
+  margin: 20px 0 12px;
 }
 
 .search-row {
   display: flex;
   gap: 10px;
+  margin: 15px 0;
 }
 
 .search-row input {
   flex: 1;
   min-width: 0;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid #344d3b;
-  background: #07100a;
+  padding: 14px;
+  border: 1px solid #285c43;
+  border-radius: 8px;
+  background: #14221b;
   color: white;
+  font-size: 16px;
   outline: none;
 }
 
-.search-row input:focus {
-  border-color: #16c768;
-}
-
-.search-row button {
-  background: #16c768;
-  color: #06140b;
-  padding: 0 20px;
-  border-radius: 9px;
+button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #16b96d;
+  color: #06130b;
   font-weight: bold;
+  cursor: pointer;
 }
 
-button:hover,
-.hero-btn:hover {
-  filter: brightness(1.12);
+button:active {
+  transform: scale(.97);
 }
 
-.status {
-  color: #20df79;
-  margin: 15px 0;
-  font-size: 14px;
-  overflow-wrap: anywhere;
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
-.controls,
+#onlineStatus {
+  color: #ccc;
+  margin: 12px 0;
+  min-height: 22px;
+}
+
+.music-buttons,
 .player-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin: 18px 0;
-}
-
-.controls button,
-.player-controls button {
-  padding: 11px 16px;
-  background: #193b27;
-  color: white;
-  border: 1px solid #2d6340;
-  border-radius: 9px;
-}
-
-.player-box {
-  background: #111b15;
-  border: 1px solid #294332;
-  padding: 20px;
-  border-radius: 15px;
-  margin: 25px 0;
-}
-
-.player-box h3 {
-  color: #1fe078;
-}
-
-#onlineNowPlaying {
-  color: #c0d2c5;
-  margin-top: 5px;
-  overflow-wrap: anywhere;
+  gap: 9px;
+  margin: 15px 0;
 }
 
 #youtubePlayerWrap {
-  margin-top: 15px;
   width: 100%;
-  overflow: hidden;
+  max-width: 700px;
+  margin: 20px auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
   border-radius: 12px;
+  overflow: hidden;
 }
 
-#youtubePlayer {
+#youtubePlayer,
+#youtubePlayer iframe {
   width: 100%;
-  min-height: 220px;
+  height: 100%;
+  border: 0;
 }
 
-.player-controls button.enabled {
-  background: #16c768;
-  color: #06140b;
+#onlineNowPlaying {
+  text-align: center;
+  color: #20e68a;
+  font-weight: bold;
+  padding: 12px;
+  overflow-wrap: anywhere;
 }
 
-.songs-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 30px 0 15px;
-}
-
-.songs-heading h3 {
-  font-size: 21px;
-}
-
-.songs-heading span {
-  color: #20df79;
-  font-size: 13px;
+.player-controls {
+  justify-content: center;
 }
 
 .song-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 17px;
-  color: #aab8ae;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 15px;
+  margin: 15px 0 30px;
 }
 
-.online-song-card {
-  min-width: 0;
+.song-card {
+  background: #14221b;
+  border: 1px solid #244a36;
+  border-radius: 12px;
+  padding: 10px;
   overflow: hidden;
-  background: #111b15;
-  border: 1px solid #273d2e;
-  border-radius: 13px;
-  padding: 12px;
-  transition: transform 0.2s, border-color 0.2s;
 }
 
-.online-song-card:hover {
-  transform: translateY(-4px);
-  border-color: #16c768;
-}
-
-.online-song-card img {
-  display: block;
+.song-thumb {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 9px;
-  background: #1b2b20;
+  border-radius: 8px;
+  background: #000;
 }
 
-.online-song-card h3 {
+.song-info {
+  padding: 9px 0;
+}
+
+.song-info h4 {
   font-size: 14px;
-  line-height: 1.5;
-  margin: 11px 0 5px;
-  color: white;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
-.online-song-card p {
-  color: #9eb3a4;
+.song-info p {
+  color: #aaa;
   font-size: 12px;
-  margin-bottom: 12px;
+  margin-top: 5px;
 }
 
-.online-card-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.online-card-actions button {
-  flex: 1;
-  padding: 9px 5px;
-  background: #19462b;
-  color: white;
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-.online-card-actions button:first-child {
-  background: #16c768;
-  color: #06140b;
-  font-weight: bold;
-}
-
-.online-card-actions button:disabled {
-  opacity: 0.65;
-  cursor: default;
-}
-
-.library-heading {
-  margin-top: 45px;
+.song-card button {
+  width: 100%;
+  margin-top: 7px;
 }
 
 footer {
   text-align: center;
-  border-top: 1px solid #263b2d;
-  padding: 30px 10px;
-  color: #91a598;
-  margin-top: 40px;
+  padding: 25px 10px;
+  background: #101d17;
+  color: #aaa;
+  margin-top: 30px;
 }
 
-footer h3 {
-  color: #16d879;
-  letter-spacing: 3px;
-}
-
-footer p {
-  font-size: 13px;
-  margin-top: 7px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .topbar {
-    padding: 10px 15px;
-  }
-
-  .container {
-    padding: 15px 12px;
-  }
-
-  .hero {
-    padding: 35px 20px;
-  }
-
-  .hero h2 {
-    font-size: 29px;
-  }
-
-  .section-heading h2 {
-    font-size: 24px;
-  }
-
+@media (max-width: 500px) {
   .search-row {
     flex-direction: column;
   }
 
   .search-row button {
-    padding: 12px;
+    width: 100%;
   }
 
   .song-grid {
@@ -393,26 +209,12 @@ footer p {
     gap: 10px;
   }
 
-  .online-song-card {
-    padding: 8px;
+  .player-controls button,
+  .music-buttons button {
+    flex: 1 1 40%;
   }
 
-  .online-song-card h3 {
-    font-size: 12px;
-  }
-
-  .online-card-actions {
-    flex-direction: column;
-  }
-
-  .controls button,
-  .player-controls button {
-    flex: 1;
-    font-size: 12px;
-    padding: 10px 7px;
-  }
-
-  #youtubePlayer {
-    min-height: 200px;
+  .hero h2 {
+    font-size: 25px;
   }
 }
