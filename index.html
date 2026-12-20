@@ -28,7 +28,7 @@
                 <span>⌂</span> Home
             </a>
 
-            <a class="nav-link" href="#search-area">
+            <a class="nav-link" href="#online-banjara">
                 <span>⌕</span> Search
             </a>
 
@@ -41,15 +41,12 @@
         <div class="sidebar-label">YOUR COLLECTION</div>
 
         <div class="side-playlists" id="sidePlaylists">
-
-            <button class="side-playlist" data-language="Lambadi">
+            <a class="side-playlist" href="#online-banjara">
                 Lambadi / Banjara
-            </button>
-
+            </a>
         </div>
 
     </aside>
-
 
     <!-- MAIN CONTENT -->
     <main class="main-content" id="home">
@@ -81,8 +78,7 @@
 
         </header>
 
-
-        <!-- WELCOME SECTION -->
+        <!-- WELCOME -->
         <section class="welcome-section">
 
             <p class="eyebrow">
@@ -92,118 +88,171 @@
             <h1>
                 Banjara <span>Songs</span>
             </h1>
-        </section>
 
+            <p>Listen to your favourite Banjara and Lambadi songs online.</p>
+
+        </section>
 
         <!-- LANGUAGE LIBRARY -->
         <section class="section-block" id="library">
 
             <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR MUSIC</p>
+                    <h2>Music Collection</h2>
+                </div>
+            </div>
+
             <div class="language-grid" id="languageGrid">
 
-                <button class="language-tile tile-lambadi"
-                    data-language="Lambadi">
+                <a class="language-tile tile-lambadi"
+                   href="#online-banjara">
 
                     <span class="tile-symbol">✺</span>
-
                     <span>Lambadi</span>
-
                     <small>Explore songs</small>
 
-                </button>
+                </a>
 
             </div>
 
         </section>
-
-
-        <!-- SONG LIBRARY -->
-        <section class="section-block" id="search-area">
-
-            <div class="section-heading song-heading">
-
-                <div>
-                    <p class="eyebrow">THE MUSIC LIBRARY</p>
-                    <h2 id="songHeading">All Banjara Songs</h2>
-                </div>
-
-                <label class="search-box">
-
-                    <span>⌕</span>
-
-                    <input
-                        id="searchInput"
-                        type="search"
-                        placeholder="Search songs, artists or languages..."
-                        aria-label="Search songs">
-
-                </label>
-
-            </div>
-
-
-            <!-- FILTERS -->
-            <div class="filter-row" id="filterRow">
-
-                <button class="filter-chip"
-                    data-language="Lambadi">
-                    Lambadi
-                </button>
-
-            </div>
-
-
-            <!-- SONG GRID -->
-            <div class="song-grid" id="songGrid"></div>
-
-
-            <!-- EMPTY STATE -->
-            <p class="empty-state" id="emptyState" hidden>
-                No songs match your search.
-                Try another title or language.
-            </p>
-
-        </section>
-
 
         <!-- ONLINE BANJARA SONGS -->
-        <section class="section-block online-banjara" id="online-banjara">
+        <section class="section-block online-banjara"
+                 id="online-banjara">
+
             <div class="section-heading">
+
                 <div>
                     <p class="eyebrow">STREAM ONLINE</p>
                     <h2>Online Banjara Songs</h2>
-                    <p class="online-note">Search YouTube for Banjara / Lambadi songs and play them here.</p>
+
+                    <p class="online-note">
+                        Search and listen to Banjara / Lambadi songs on YouTube.
+                    </p>
                 </div>
+
             </div>
+
+            <!-- YOUTUBE API KEY -->
             <div class="online-search-row">
-                <input id="youtubeApiKey" type="password" placeholder="Paste YouTube Data API key once" aria-label="YouTube API key">
-                <button id="saveApiKeyBtn" type="button">Save key</button>
+
+                <input
+                    id="youtubeApiKey"
+                    type="password"
+                    placeholder="Paste YouTube Data API key"
+                    aria-label="YouTube API key">
+
+                <button id="saveApiKeyBtn" type="button">
+                    Save Key
+                </button>
+
             </div>
+
+            <!-- SEARCH -->
             <div class="online-search-row">
-                <input id="onlineQuery" type="search" placeholder="Search Banjara / Lambadi songs..." aria-label="Search online Banjara songs">
-                <button id="searchOnlineBtn" type="button">Search All Songs</button>
+
+                <input
+                    id="onlineQuery"
+                    type="search"
+                    placeholder="Search Banjara / Lambadi songs..."
+                    aria-label="Search online songs">
+
+                <button id="searchOnlineBtn" type="button">
+                    Search Songs
+                </button>
+
             </div>
+
+            <!-- ONLINE ACTIONS -->
             <div class="online-actions">
-                <button id="playAllOnlineBtn" type="button">▶ Play All</button>
-                <button id="addAllOnlineBtn" type="button">♥ Add All to Library</button>
-                <button id="refreshOnlineBtn" type="button">↻ Refresh New Songs</button>
+
+                <button id="playAllOnlineBtn" type="button">
+                    ▶ Play All
+                </button>
+
+                <button id="addAllOnlineBtn" type="button">
+                    ♥ Add All to Library
+                </button>
+
+                <button id="refreshOnlineBtn" type="button">
+                    ↻ Refresh New Songs
+                </button>
+
             </div>
-            <p class="online-help" id="onlineStatus">Add a YouTube Data API key once. Only Creative Commons and embeddable results are searched. New results refresh daily.</p>
-            <div class="online-now-playing" id="onlineNowPlaying">online song selected</div>
+
+            <!-- STATUS -->
+            <p class="online-help" id="onlineStatus">
+                Enter your YouTube API key to search Banjara songs.
+            </p>
+
+            <!-- NOW PLAYING -->
+            <div class="online-now-playing"
+                 id="onlineNowPlaying">
+                No song selected
+            </div>
+
+            <!-- ONLINE CONTROLS -->
             <div class="online-player-controls">
-                <button id="onlinePrevBtn" type="button" aria-label="Previous online song">|◀</button>
-                <button id="onlinePlayPauseBtn" type="button" aria-label="Play or pause online song">▶ / Ⅱ</button>
-                <button id="onlineNextBtn" type="button" aria-label="Next online song">▶|</button>
-                <button id="onlineShuffleBtn" type="button" aria-pressed="false">🔀 Shuffle</button>
-                <button id="onlineRepeatBtn" type="button" aria-pressed="false">🔁 Repeat</button>
+
+                <button id="onlinePrevBtn"
+                        type="button"
+                        aria-label="Previous song">
+                    |◀
+                </button>
+
+                <button id="onlinePlayPauseBtn"
+                        type="button"
+                        aria-label="Play or pause">
+                    ▶ / Ⅱ
+                </button>
+
+                <button id="onlineNextBtn"
+                        type="button"
+                        aria-label="Next song">
+                    ▶|
+                </button>
+
+                <button id="onlineShuffleBtn"
+                        type="button"
+                        aria-pressed="false">
+                    🔀 Shuffle
+                </button>
+
+                <button id="onlineRepeatBtn"
+                        type="button"
+                        aria-pressed="false">
+                    🔁 Repeat
+                </button>
+
             </div>
-            <div class="youtube-player-wrap" id="youtubePlayerWrap" hidden>
+
+            <!-- YOUTUBE PLAYER -->
+            <div class="youtube-player-wrap"
+                 id="youtubePlayerWrap"
+                 hidden>
+
                 <div id="youtubePlayer"></div>
+
             </div>
-            <h3 class="online-subheading">New Banjara Songs</h3>
-            <div class="online-song-grid" id="onlineSongGrid"></div>
-            <h3 class="online-subheading">Your Online Library</h3>
-            <div class="online-song-grid" id="onlineLibraryGrid"></div>
+
+            <!-- SEARCH RESULTS -->
+            <h3 class="online-subheading">
+                New Banjara Songs
+            </h3>
+
+            <div class="online-song-grid"
+                 id="onlineSongGrid"></div>
+
+            <!-- SAVED SONGS -->
+            <h3 class="online-subheading">
+                Your Online Library
+            </h3>
+
+            <div class="online-song-grid"
+                 id="onlineLibraryGrid"></div>
+
         </section>
 
         <!-- FOOTER -->
@@ -222,122 +271,6 @@
     </main>
 
 </div>
-
-
-<!-- MUSIC PLAYER -->
-<section class="player-bar" aria-label="Music player">
-
-    <div class="now-playing">
-
-        <div class="mini-cover" id="miniCover">
-            ♫
-        </div>
-
-        <div class="now-meta">
-
-            <strong id="nowTitle">
-                Choose a song
-            </strong>
-
-            <span id="nowArtist">
-                Your music starts here
-            </span>
-
-        </div>
-
-        <button class="like-btn"
-            id="likeBtn"
-            aria-label="Like song"
-            title="Like">
-            ♡
-        </button>
-
-    </div>
-
-
-    <!-- PLAYER CONTROLS -->
-    <div class="player-center">
-
-        <div class="player-controls">
-
-            <button class="control-btn"
-                id="shuffleBtn"
-                title="Shuffle"
-                aria-label="Shuffle">
-                ⤨
-            </button>
-
-            <button class="control-btn"
-                id="previousBtn"
-                title="Previous"
-                aria-label="Previous">
-                |◀
-            </button>
-
-            <button class="play-main"
-                id="playBtn"
-                title="Play"
-                aria-label="Play">
-                ▶
-            </button>
-
-            <button class="control-btn"
-                id="nextBtn"
-                title="Next"
-                aria-label="Next">
-                ▶|
-            </button>
-
-            <button class="control-btn"
-                id="repeatBtn"
-                title="Repeat"
-                aria-label="Repeat">
-                ↻
-            </button>
-
-        </div>
-
-
-        <!-- SONG TIMELINE -->
-        <div class="timeline">
-
-            <span id="currentTime">0:00</span>
-
-            <input
-                type="range"
-                id="seekBar"
-                min="0"
-                max="100"
-                value="0"
-                aria-label="Song progress">
-
-            <span id="totalTime">0:00</span>
-
-        </div>
-
-    </div>
-
-
-    <!-- VOLUME -->
-    <div class="player-extra">
-
-        <span>🔊</span>
-
-        <input
-            type="range"
-            id="volumeBar"
-            min="0"
-            max="1"
-            step="0.01"
-            value="0.8"
-            aria-label="Volume">
-    </div>
-    
-    <!-- AUDIO -->
-    <audio id="audioPlayer" preload="metadata"></audio>
-
-</section>
-
 
 <!-- JAVASCRIPT -->
 <script src="script.js"></script>
