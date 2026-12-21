@@ -1,0 +1,12 @@
+
+{
+  "name": "ST Banjara Music",
+  "short_name": "ST Music",
+  "description": "Traditional Banjara Songs and Music",
+  "start_url": "/BANJARA-SONGS/",
+  "scope": "/BANJARA-SONGS/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#190b0b",
+  "theme_color": "#a51f24"
+}
