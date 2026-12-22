@@ -1,418 +1,572 @@
-/* ==================================
-   ST MUSIC - BANJARA SONGS
-   GREEN + BLACK THEME
-================================== */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+// ==========================================
+// ST MUSIC - BANJARA SONGS
+// YouTube Music Player + Voice Search
+// ==========================================
+
+const $ = id => document.getElementById(id);
+
+const queryInput = $("onlineQuery");
+const searchBtn = $("searchOnlineBtn");
+const statusText = $("onlineStatus");
+const songGrid = $("onlineSongGrid");
+const libraryGrid = $("onlineLibraryGrid");
+const nowPlaying = $("onlineNowPlaying");
+
+const playAllBtn = $("playAllOnlineBtn");
+const addAllBtn = $("addAllOnlineBtn");
+const refreshBtn = $("refreshOnlineBtn");
+
+const prevBtn = $("onlinePrevBtn");
+const playPauseBtn = $("onlinePlayPauseBtn");
+const nextBtn = $("onlineNextBtn");
+const shuffleBtn = $("onlineShuffleBtn");
+const repeatBtn = $("onlineRepeatBtn");
+
+const voiceBtn = $("voiceSearchBtn");
+
+const SERVERS = [
+  "https://invidious.nerdvpn.de",
+  "https://yt.chocolatemoo53.com",
+  "https://invidious.tiekoetter.com",
+  "https://inv.nadeko.net"
+];
+
+let songs = [];
+
+let library = [];
+
+try {
+  library = JSON.parse(
+    localStorage.getItem("stMusicLibrary") || "[]"
+  );
+
+  if (!Array.isArray(library)) library = [];
+} catch (error) {
+  library = [];
 }
 
-html {
-  scroll-behavior: smooth;
-}
+let queue = [];
+let currentIndex = -1;
 
-body {
-  background: #080d0b;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-}
+let player = null;
+let playerReady = false;
+let serverIndex = 0;
+let searchBusy = false;
+let shuffleMode = false;
+let repeatMode = 0;
 
-button,
-input {
-  font: inherit;
-}
+// ==========================================
+// LOAD YOUTUBE PLAYER
+// ==========================================
 
-button {
-  cursor: pointer;
-  border: none;
-}
-
-.topbar {
-  width: 100%;
-  min-height: 75px;
-  padding: 12px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #101a14;
-  border-bottom: 1px solid #263b2d;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  background: #16c768;
-  color: #06140b;
-  border-radius: 13px;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.brand h1 {
-  font-size: 21px;
-  letter-spacing: 2px;
-}
-
-.brand p {
-  color: #16d879;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.menu-link {
-  text-decoration: none;
-  color: white;
-  background: #183d28;
-  padding: 9px 18px;
-  border-radius: 25px;
-}
-
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: auto;
-  padding: 25px 20px;
-}
-
-.hero {
-  background: linear-gradient(135deg, #123b25, #07130c);
-  border: 1px solid #275b39;
-  padding: 55px 30px;
-  border-radius: 20px;
-  margin-bottom: 40px;
-}
-
-.tag {
-  color: #21e47b;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.hero h2 {
-  font-size: clamp(27px, 5vw, 45px);
-  margin: 12px 0;
-}
-
-.hero p {
-  color: #c3d3c8;
-}
-
-.hero-btn {
-  display: inline-block;
-  margin-top: 22px;
-  background: #16c768;
-  color: #06140b;
-  text-decoration: none;
-  padding: 12px 23px;
-  border-radius: 25px;
-  font-weight: bold;
-}
-
-.music-section {
-  padding: 10px 0 40px;
-}
-
-.section-heading {
-  margin-bottom: 25px;
-}
-
-.section-heading h2 {
-  font-size: 29px;
-  margin: 5px 0;
-}
-
-.section-heading p:last-child {
-  color: #a3b5a8;
-}
-
-.api-box,
-.search-box {
-  background: #111b15;
-  border: 1px solid #273c2e;
-  padding: 18px;
-  border-radius: 14px;
-  margin-bottom: 18px;
-}
-
-.api-box label,
-.search-box label {
-  display: block;
-  color: #cce5d4;
-  font-size: 14px;
-  margin-bottom: 9px;
-}
-
-.search-row {
-  display: flex;
-  gap: 10px;
-}
-
-.search-row input {
-  flex: 1;
-  min-width: 0;
-  padding: 13px;
-  border-radius: 9px;
-  border: 1px solid #344d3b;
-  background: #07100a;
-  color: white;
-  outline: none;
-}
-
-.search-row input:focus {
-  border-color: #16c768;
-}
-
-.search-row button {
-  background: #16c768;
-  color: #06140b;
-  padding: 0 20px;
-  border-radius: 9px;
-  font-weight: bold;
-}
-
-button:hover,
-.hero-btn:hover {
-  filter: brightness(1.12);
-}
-
-.status {
-  color: #20df79;
-  margin: 15px 0;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.controls,
-.player-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 18px 0;
-}
-
-.controls button,
-.player-controls button {
-  padding: 11px 16px;
-  background: #193b27;
-  color: white;
-  border: 1px solid #2d6340;
-  border-radius: 9px;
-}
-
-.player-box {
-  background: #111b15;
-  border: 1px solid #294332;
-  padding: 20px;
-  border-radius: 15px;
-  margin: 25px 0;
-}
-
-.player-box h3 {
-  color: #1fe078;
-}
-
-#onlineNowPlaying {
-  color: #c0d2c5;
-  margin-top: 5px;
-  overflow-wrap: anywhere;
-}
-
-#youtubePlayerWrap {
-  margin-top: 15px;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-#youtubePlayer {
-  width: 100%;
-  min-height: 220px;
-}
-
-.player-controls button.enabled {
-  background: #16c768;
-  color: #06140b;
-}
-
-.songs-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 30px 0 15px;
-}
-
-.songs-heading h3 {
-  font-size: 21px;
-}
-
-.songs-heading span {
-  color: #20df79;
-  font-size: 13px;
-}
-
-.song-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 17px;
-  color: #aab8ae;
-}
-
-.online-song-card {
-  min-width: 0;
-  overflow: hidden;
-  background: #111b15;
-  border: 1px solid #273d2e;
-  border-radius: 13px;
-  padding: 12px;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.online-song-card:hover {
-  transform: translateY(-4px);
-  border-color: #16c768;
-}
-
-.online-song-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 9px;
-  background: #1b2b20;
-}
-
-.online-song-card h3 {
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 11px 0 5px;
-  color: white;
-  overflow-wrap: anywhere;
-}
-
-.online-song-card p {
-  color: #9eb3a4;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-.online-card-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.online-card-actions button {
-  flex: 1;
-  padding: 9px 5px;
-  background: #19462b;
-  color: white;
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-.online-card-actions button:first-child {
-  background: #16c768;
-  color: #06140b;
-  font-weight: bold;
-}
-
-.online-card-actions button:disabled {
-  opacity: 0.65;
-  cursor: default;
-}
-
-.library-heading {
-  margin-top: 45px;
-}
-
-footer {
-  text-align: center;
-  border-top: 1px solid #263b2d;
-  padding: 30px 10px;
-  color: #91a598;
-  margin-top: 40px;
-}
-
-footer h3 {
-  color: #16d879;
-  letter-spacing: 3px;
-}
-
-footer p {
-  font-size: 13px;
-  margin-top: 7px;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-  .topbar {
-    padding: 10px 15px;
+function loadYouTubeAPI() {
+  if (window.YT && window.YT.Player) {
+    createPlayer();
+    return;
   }
 
-  .container {
-    padding: 15px 12px;
+  if (!document.querySelector("#youtube-iframe-api")) {
+    const tag = document.createElement("script");
+    tag.id = "youtube-iframe-api";
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
   }
 
-  .hero {
-    padding: 35px 20px;
+  window.onYouTubeIframeAPIReady = createPlayer;
+}
+
+function createPlayer() {
+  if (player || !document.getElementById("youtubePlayer")) return;
+
+  player = new YT.Player("youtubePlayer", {
+    width: "100%",
+    height: "100%",
+
+    playerVars: {
+      autoplay: 0,
+      controls: 1,
+      playsinline: 1,
+      rel: 0
+    },
+
+    events: {
+      onReady: () => {
+        playerReady = true;
+        statusText.textContent = "ST Music Player Ready";
+      },
+
+      onStateChange: event => {
+        if (event.data === YT.PlayerState.ENDED) {
+          if (repeatMode === 2) {
+            player.seekTo(0, true);
+            player.playVideo();
+          } else {
+            nextSong();
+          }
+        }
+      },
+
+      onError: () => {
+        statusText.textContent =
+          "ఈ పాట Play కాలేదు. Next Song ప్రయత్నిస్తున్నాం...";
+
+        setTimeout(nextSong, 1500);
+      }
+    }
+  });
+}
+
+// ==========================================
+// SEARCH SONGS
+// ==========================================
+
+async function searchSongs() {
+  const query = queryInput.value.trim();
+
+  if (!query) {
+    statusText.textContent = "దయచేసి పాట పేరు చెప్పండి లేదా టైప్ చేయండి.";
+    return;
   }
 
-  .hero h2 {
-    font-size: 29px;
+  if (searchBusy) return;
+
+  searchBusy = true;
+  searchBtn.disabled = true;
+
+  statusText.textContent = "Searching Banjara Songs...";
+  songGrid.innerHTML = "";
+
+  let results = [];
+  let success = false;
+
+  for (let i = 0; i < SERVERS.length; i++) {
+    const server = SERVERS[(serverIndex + i) % SERVERS.length];
+
+    try {
+      const url =
+        server +
+        "/api/v1/search?q=" +
+        encodeURIComponent(query + " Banjara Lambadi") +
+        "&type=video&page=1&region=IN";
+
+      const response = await fetch(url, {
+        signal: AbortSignal.timeout(12000)
+      });
+
+      if (!response.ok) continue;
+
+      const data = await response.json();
+
+      if (!Array.isArray(data)) continue;
+
+      results = data
+        .filter(item =>
+          item.type === "video" &&
+          item.videoId &&
+          item.title
+        )
+        .filter(item =>
+          /banjara|lambadi|gor|gorboli|tanda|sevalal/i.test(
+            item.title + " " + (item.author || "")
+          )
+        )
+        .map(item => ({
+          id: item.videoId,
+          title: item.title,
+          author: item.author || "Unknown Artist",
+
+          thumbnail:
+            item.videoThumbnails?.find(
+              t => t.quality === "medium"
+            )?.url ||
+            `https://i.ytimg.com/vi/${item.videoId}/mqdefault.jpg`
+        }));
+
+      success = true;
+      serverIndex = (serverIndex + i) % SERVERS.length;
+      break;
+
+    } catch (error) {
+      console.log("Search server failed:", server, error);
+    }
   }
 
-  .section-heading h2 {
-    font-size: 24px;
+  if (success) {
+    songs = results.slice(0, 200);
+    renderSongs();
+
+    statusText.textContent = songs.length
+      ? `${songs.length} songs found.`
+      : "No songs found. Try another search.";
+  } else {
+    statusText.textContent =
+      "Search servers unavailable. Please try again later.";
   }
 
-  .search-row {
-    flex-direction: column;
+  searchBusy = false;
+  searchBtn.disabled = false;
+}
+
+// ==========================================
+// SONG CARDS
+// ==========================================
+
+function createSongCard(song, index, isLibrary = false) {
+  const card = document.createElement("div");
+  card.className = "song-card";
+
+  const img = document.createElement("img");
+  img.className = "song-thumb";
+  img.src = song.thumbnail;
+  img.alt = song.title;
+  img.loading = "lazy";
+
+  const info = document.createElement("div");
+  info.className = "song-info";
+
+  const title = document.createElement("h4");
+  title.textContent = song.title;
+
+  const artist = document.createElement("p");
+  artist.textContent = song.author;
+
+  const play = document.createElement("button");
+  play.textContent = "▶ Play";
+
+  play.onclick = () => {
+    queue = isLibrary ? [...library] : [...songs];
+    currentIndex = index;
+    playSong(index);
+  };
+
+  const add = document.createElement("button");
+
+  add.textContent = isLibrary ? "Remove" : "＋ Add";
+
+  add.onclick = () => {
+    if (isLibrary) {
+      library.splice(index, 1);
+    } else {
+      if (library.some(s => s.id === song.id)) {
+        statusText.textContent = "Song already added.";
+        return;
+      }
+
+      library.push(song);
+    }
+
+    saveLibrary();
+    renderLibrary();
+  };
+
+  info.append(title, artist);
+  card.append(img, info, play, add);
+
+  return card;
+}
+
+function renderSongs() {
+  songGrid.innerHTML = "";
+
+  songs.forEach((song, index) => {
+    songGrid.appendChild(
+      createSongCard(song, index, false)
+    );
+  });
+}
+
+function renderLibrary() {
+  libraryGrid.innerHTML = "";
+
+  library.forEach((song, index) => {
+    libraryGrid.appendChild(
+      createSongCard(song, index, true)
+    );
+  });
+}
+
+// ==========================================
+// SAVE LIBRARY
+// ==========================================
+
+function saveLibrary() {
+  localStorage.setItem(
+    "stMusicLibrary",
+    JSON.stringify(library)
+  );
+}
+
+// ==========================================
+// PLAY SONG
+// ==========================================
+
+function playSong(index) {
+  if (!playerReady || !player) {
+    statusText.textContent = "Player loading... Please wait.";
+    return;
   }
 
-  .search-row button {
-    padding: 12px;
+  if (!queue.length || index < 0 || index >= queue.length) {
+    return;
   }
 
-  .song-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+  currentIndex = index;
+
+  const song = queue[currentIndex];
+
+  player.loadVideoById(song.id);
+
+  nowPlaying.textContent = "Now Playing: " + song.title;
+  statusText.textContent = "Playing: " + song.title;
+
+  playPauseBtn.textContent = "Pause";
+}
+
+// ==========================================
+// NEXT SONG
+// ==========================================
+
+function nextSong() {
+  if (!queue.length) return;
+
+  if (shuffleMode && queue.length > 1) {
+    let randomIndex;
+
+    do {
+      randomIndex = Math.floor(Math.random() * queue.length);
+    } while (randomIndex === currentIndex);
+
+    playSong(randomIndex);
+    return;
   }
 
-  .online-song-card {
-    padding: 8px;
-  }
-
-  .online-song-card h3 {
-    font-size: 12px;
-  }
-
-  .online-card-actions {
-    flex-direction: column;
-  }
-
-  .controls button,
-  .player-controls button {
-    flex: 1;
-    font-size: 12px;
-    padding: 10px 7px;
-  }
-
-  #youtubePlayer {
-    min-height: 200px;
+  if (currentIndex < queue.length - 1) {
+    playSong(currentIndex + 1);
+  } else if (repeatMode === 1) {
+    playSong(0);
+  } else {
+    statusText.textContent = "Playlist completed.";
   }
 }
+
+// ==========================================
+// PREVIOUS SONG
+// ==========================================
+
+function previousSong() {
+  if (!queue.length) return;
+
+  if (currentIndex > 0) {
+    playSong(currentIndex - 1);
+  } else if (repeatMode === 1) {
+    playSong(queue.length - 1);
+  }
+}
+
+// ==========================================
+// PLAY ALL
+// ==========================================
+
+playAllBtn.addEventListener("click", () => {
+  if (!songs.length) {
+    statusText.textContent = "First search songs.";
+    return;
+  }
+
+  queue = [...songs];
+  playSong(0);
+});
+
+// ==========================================
+// ADD ALL
+// ==========================================
+
+addAllBtn.addEventListener("click", () => {
+  let added = 0;
+
+  songs.forEach(song => {
+    if (!library.some(item => item.id === song.id)) {
+      library.push(song);
+      added++;
+    }
+  });
+
+  saveLibrary();
+  renderLibrary();
+
+  statusText.textContent =
+    `${added} songs added to your library.`;
+});
+
+// ==========================================
+// PLAYER CONTROLS
+// ==========================================
+
+nextBtn.addEventListener("click", nextSong);
+prevBtn.addEventListener("click", previousSong);
+
+playPauseBtn.addEventListener("click", () => {
+  if (!playerReady || !player) return;
+
+  const state = player.getPlayerState();
+
+  if (state === YT.PlayerState.PLAYING) {
+    player.pauseVideo();
+    playPauseBtn.textContent = "Play";
+  } else {
+    player.playVideo();
+    playPauseBtn.textContent = "Pause";
+  }
+});
+
+// ==========================================
+// SHUFFLE
+// ==========================================
+
+shuffleBtn.addEventListener("click", () => {
+  shuffleMode = !shuffleMode;
+
+  shuffleBtn.textContent = shuffleMode
+    ? "Shuffle ON"
+    : "Shuffle OFF";
+});
+
+// ==========================================
+// REPEAT
+// ==========================================
+
+repeatBtn.addEventListener("click", () => {
+  repeatMode = (repeatMode + 1) % 3;
+
+  const names = [
+    "Repeat Off",
+    "Repeat All",
+    "Repeat One"
+  ];
+
+  repeatBtn.textContent = names[repeatMode];
+});
+
+// ==========================================
+// SEARCH BUTTON
+// ==========================================
+
+searchBtn.addEventListener("click", searchSongs);
+
+queryInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    searchSongs();
+  }
+});
+
+// ==========================================
+// REFRESH
+// ==========================================
+
+refreshBtn.addEventListener("click", searchSongs);
+
+// ==========================================
+// VOICE SEARCH - TELUGU + HINDI + ENGLISH
+// ==========================================
+
+function setupVoiceSearch() {
+  if (!voiceBtn || !queryInput) {
+    console.log("Voice button or search input not found.");
+    return;
+  }
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    voiceBtn.disabled = true;
+    voiceBtn.textContent = "Voice Not Supported";
+
+    statusText.textContent =
+      "Voice Typing కోసం Android Chromeలో ప్రయత్నించండి.";
+
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "te-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  let listening = false;
+
+  voiceBtn.addEventListener("click", () => {
+    if (listening) return;
+
+    try {
+      recognition.start();
+    } catch (error) {
+      console.log("Voice start error:", error);
+
+      statusText.textContent =
+        "Microphone ప్రారంభం కాలేదు. మళ్ళీ ప్రయత్నించండి.";
+    }
+  });
+
+  recognition.onstart = () => {
+    listening = true;
+
+    voiceBtn.textContent = "🎙️ Listening...";
+    voiceBtn.classList.add("listening");
+
+    statusText.textContent =
+      "మాట్లాడండి... మీ పాట పేరు వింటున్నాను.";
+  };
+
+  recognition.onresult = event => {
+    const voiceText =
+      event.results[0][0].transcript.trim();
+
+    if (!voiceText) return;
+
+    queryInput.value = voiceText;
+
+    statusText.textContent =
+      "మీరు చెప్పిన పాట: " + voiceText;
+
+    // Automatically search after speaking
+    searchSongs();
+  };
+
+  recognition.onerror = event => {
+    console.log("Voice recognition error:", event.error);
+
+    if (event.error === "not-allowed" ||
+        event.error === "service-not-allowed") {
+      statusText.textContent =
+        "Microphone Permission Allow చేయండి.";
+    } else if (event.error === "no-speech") {
+      statusText.textContent =
+        "మీ మాట వినిపించలేదు. మళ్ళీ మాట్లాడండి.";
+    } else {
+      statusText.textContent =
+        "Voice Search Error: " + event.error;
+    }
+  };
+
+  recognition.onend = () => {
+    listening = false;
+
+    voiceBtn.textContent = "🎤 Voice";
+    voiceBtn.classList.remove("listening");
+  };
+}
+
+// ==========================================
+// INITIALIZE
+// ==========================================
+
+renderLibrary();
+loadYouTubeAPI();
+setupVoiceSearch();
+
+console.log("ST Music Loaded Successfully!");
