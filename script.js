@@ -1,7 +1,6 @@
-
 // ==========================================
 // ST MUSIC - BANJARA SONGS
-// YouTube Music Player + Voice Search
+// YouTube Music Player - No Data API Key
 // ==========================================
 
 const $ = id => document.getElementById(id);
@@ -23,8 +22,6 @@ const nextBtn = $("onlineNextBtn");
 const shuffleBtn = $("onlineShuffleBtn");
 const repeatBtn = $("onlineRepeatBtn");
 
-const voiceBtn = $("voiceSearchBtn");
-
 const SERVERS = [
   "https://invidious.nerdvpn.de",
   "https://yt.chocolatemoo53.com",
@@ -33,19 +30,7 @@ const SERVERS = [
 ];
 
 let songs = [];
-
-let library = [];
-
-try {
-  library = JSON.parse(
-    localStorage.getItem("stMusicLibrary") || "[]"
-  );
-
-  if (!Array.isArray(library)) library = [];
-} catch (error) {
-  library = [];
-}
-
+let library = JSON.parse(localStorage.getItem("stMusicLibrary") || "[]");
 let queue = [];
 let currentIndex = -1;
 
@@ -56,8 +41,10 @@ let searchBusy = false;
 let shuffleMode = false;
 let repeatMode = 0;
 
+// Repeat modes: 0 = Off, 1 = All, 2 = One
+
 // ==========================================
-// LOAD YOUTUBE PLAYER
+// LOAD YOUTUBE IFRAME PLAYER
 // ==========================================
 
 function loadYouTubeAPI() {
@@ -77,19 +64,17 @@ function loadYouTubeAPI() {
 }
 
 function createPlayer() {
-  if (player || !document.getElementById("youtubePlayer")) return;
+  if (player) return;
 
   player = new YT.Player("youtubePlayer", {
     width: "100%",
     height: "100%",
-
     playerVars: {
-      autoplay: 0,
+      autoplay: 1,
       controls: 1,
       playsinline: 1,
       rel: 0
     },
-
     events: {
       onReady: () => {
         playerReady = true;
@@ -99,7 +84,6 @@ function createPlayer() {
       onStateChange: event => {
         if (event.data === YT.PlayerState.ENDED) {
           if (repeatMode === 2) {
-            player.seekTo(0, true);
             player.playVideo();
           } else {
             nextSong();
@@ -110,7 +94,6 @@ function createPlayer() {
       onError: () => {
         statusText.textContent =
           "ఈ పాట Play కాలేదు. Next Song ప్రయత్నిస్తున్నాం...";
-
         setTimeout(nextSong, 1500);
       }
     }
@@ -125,7 +108,7 @@ async function searchSongs() {
   const query = queryInput.value.trim();
 
   if (!query) {
-    statusText.textContent = "దయచేసి పాట పేరు చెప్పండి లేదా టైప్ చేయండి.";
+    statusText.textContent = "దయచేసి పాట పేరు టైప్ చేయండి.";
     return;
   }
 
@@ -133,7 +116,6 @@ async function searchSongs() {
 
   searchBusy = true;
   searchBtn.disabled = true;
-
   statusText.textContent = "Searching Banjara Songs...";
   songGrid.innerHTML = "";
 
@@ -147,7 +129,7 @@ async function searchSongs() {
       const url =
         server +
         "/api/v1/search?q=" +
-        encodeURIComponent(query + " Banjara Lambadi") +
+      encodeURIComponent(query + " Banjara Lambadi") +
         "&type=video&page=1&region=IN";
 
       const response = await fetch(url, {
@@ -158,24 +140,21 @@ async function searchSongs() {
 
       const data = await response.json();
 
-      if (!Array.isArray(data)) continue;
-
-      results = data
-        .filter(item =>
-          item.type === "video" &&
-          item.videoId &&
-          item.title
-        )
-        .filter(item =>
-          /banjara|lambadi|gor|gorboli|tanda|sevalal/i.test(
-            item.title + " " + (item.author || "")
-          )
-        )
+     results = data
+  .filter(item =>
+    item.type === "video" &&
+    item.videoId &&
+    item.title
+  )
+  .filter(item =>
+    /banjara|lambadi|gor|gorboli|tanda|sevalal/i.test(
+      item.title + " " + (item.author || "")
+    )
+  )
         .map(item => ({
           id: item.videoId,
           title: item.title,
           author: item.author || "Unknown Artist",
-
           thumbnail:
             item.videoThumbnails?.find(
               t => t.quality === "medium"
@@ -196,9 +175,9 @@ async function searchSongs() {
     songs = results.slice(0, 200);
     renderSongs();
 
-    statusText.textContent = songs.length
-      ? `${songs.length} songs found.`
-      : "No songs found. Try another search.";
+   statusText.textContent = songs.length
+  ? ""
+  : "No songs found. Try another search.";
   } else {
     statusText.textContent =
       "Search servers unavailable. Please try again later.";
@@ -209,7 +188,7 @@ async function searchSongs() {
 }
 
 // ==========================================
-// SONG CARDS
+// DISPLAY SONG CARDS
 // ==========================================
 
 function createSongCard(song, index, isLibrary = false) {
@@ -233,17 +212,18 @@ function createSongCard(song, index, isLibrary = false) {
 
   const play = document.createElement("button");
   play.textContent = "▶ Play";
-
   play.onclick = () => {
-    queue = isLibrary ? [...library] : [...songs];
+    if (isLibrary) {
+      queue = [...library];
+    } else {
+      queue = [...songs];
+    }
     currentIndex = index;
     playSong(index);
   };
 
   const add = document.createElement("button");
-
   add.textContent = isLibrary ? "Remove" : "＋ Add";
-
   add.onclick = () => {
     if (isLibrary) {
       library.splice(index, 1);
@@ -252,7 +232,6 @@ function createSongCard(song, index, isLibrary = false) {
         statusText.textContent = "Song already added.";
         return;
       }
-
       library.push(song);
     }
 
@@ -295,6 +274,7 @@ function saveLibrary() {
     "stMusicLibrary",
     JSON.stringify(library)
   );
+  renderLibrary();
 }
 
 // ==========================================
@@ -319,7 +299,6 @@ function playSong(index) {
 
   nowPlaying.textContent = "Now Playing: " + song.title;
   statusText.textContent = "Playing: " + song.title;
-
   playPauseBtn.textContent = "Pause";
 }
 
@@ -393,7 +372,6 @@ addAllBtn.addEventListener("click", () => {
   });
 
   saveLibrary();
-  renderLibrary();
 
   statusText.textContent =
     `${added} songs added to your library.`;
@@ -464,102 +442,9 @@ queryInput.addEventListener("keydown", event => {
 // REFRESH
 // ==========================================
 
-refreshBtn.addEventListener("click", searchSongs);
-
-// ==========================================
-// VOICE SEARCH - TELUGU + HINDI + ENGLISH
-// ==========================================
-
-function setupVoiceSearch() {
-  if (!voiceBtn || !queryInput) {
-    console.log("Voice button or search input not found.");
-    return;
-  }
-
-  const SpeechRecognition =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-  if (!SpeechRecognition) {
-    voiceBtn.disabled = true;
-    voiceBtn.textContent = "Voice Not Supported";
-
-    statusText.textContent =
-      "Voice Typing కోసం Android Chromeలో ప్రయత్నించండి.";
-
-    return;
-  }
-
-  const recognition = new SpeechRecognition();
-
-  recognition.lang = "te-IN";
-  recognition.continuous = false;
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  let listening = false;
-
-  voiceBtn.addEventListener("click", () => {
-    if (listening) return;
-
-    try {
-      recognition.start();
-    } catch (error) {
-      console.log("Voice start error:", error);
-
-      statusText.textContent =
-        "Microphone ప్రారంభం కాలేదు. మళ్ళీ ప్రయత్నించండి.";
-    }
-  });
-
-  recognition.onstart = () => {
-    listening = true;
-
-    voiceBtn.textContent = "🎙️ Listening...";
-    voiceBtn.classList.add("listening");
-
-    statusText.textContent =
-      "మాట్లాడండి... మీ పాట పేరు వింటున్నాను.";
-  };
-
-  recognition.onresult = event => {
-    const voiceText =
-      event.results[0][0].transcript.trim();
-
-    if (!voiceText) return;
-
-    queryInput.value = voiceText;
-
-    statusText.textContent =
-      "మీరు చెప్పిన పాట: " + voiceText;
-
-    // Automatically search after speaking
-    searchSongs();
-  };
-
-  recognition.onerror = event => {
-    console.log("Voice recognition error:", event.error);
-
-    if (event.error === "not-allowed" ||
-        event.error === "service-not-allowed") {
-      statusText.textContent =
-        "Microphone Permission Allow చేయండి.";
-    } else if (event.error === "no-speech") {
-      statusText.textContent =
-        "మీ మాట వినిపించలేదు. మళ్ళీ మాట్లాడండి.";
-    } else {
-      statusText.textContent =
-        "Voice Search Error: " + event.error;
-    }
-  };
-
-  recognition.onend = () => {
-    listening = false;
-
-    voiceBtn.textContent = "🎤 Voice";
-    voiceBtn.classList.remove("listening");
-  };
-}
+refreshBtn.addEventListener("click", () => {
+  searchSongs();
+});
 
 // ==========================================
 // INITIALIZE
@@ -567,6 +452,63 @@ function setupVoiceSearch() {
 
 renderLibrary();
 loadYouTubeAPI();
-setupVoiceSearch();
 
 console.log("ST Music Loaded Successfully!");
+
+// ST MUSIC VOICE SEARCH
+
+const voiceBtn = document.getElementById("voiceSearchBtn");
+
+const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "te-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  voiceBtn.addEventListener("click", () => {
+
+    recognition.start();
+
+    voiceBtn.textContent = "🎙️ Listening...";
+    voiceBtn.classList.add("listening");
+
+  });
+
+  recognition.onresult = (event) => {
+
+    const voiceText =
+      event.results[0][0].transcript;
+
+    queryInput.value = voiceText;
+
+    voiceBtn.textContent = "🎤 Voice";
+    voiceBtn.classList.remove("listening");
+
+    searchSongs();
+
+  };
+
+  recognition.onend = () => {
+    voiceBtn.textContent = "🎤 Voice";
+    voiceBtn.classList.remove("listening");
+  };
+
+  recognition.onerror = () => {
+    statusText.textContent =
+      "Voice Search Error. Please try again.";
+  };
+
+} else {
+
+  voiceBtn.disabled = true;
+
+  statusText.textContent =
+    "Voice Search is not supported in this browser.";
+
+}
