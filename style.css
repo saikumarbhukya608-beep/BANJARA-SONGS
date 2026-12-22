@@ -292,3 +292,53 @@ footer {
     padding: 10px 3px;
   }
 }
+/* JAVASCRIPT SONG CARD COMPATIBILITY */
+
+.song-card {
+min-width: 0;
+overflow: hidden;
+background: #181818;
+border-radius: 12px;
+padding: 10px;
+transition: background 0.2s;
+}
+
+.song-card:hover {
+background: #292929;
+}
+
+.song-thumb {
+display: block;
+width: 100%;
+aspect-ratio: 1 / 1;
+object-fit: cover;
+border-radius: 8px;
+}
+
+.song-info h3 {
+color: white;
+font-size: 13px;
+margin: 10px 0 5px;
+overflow-wrap: anywhere;
+}
+
+.song-info p {
+color: #aaa;
+font-size: 12px;
+margin-bottom: 10px;
+}
+
+.song-info button {
+width: 100%;
+padding: 9px;
+margin-top: 6px;
+border-radius: 20px;
+background: #292929;
+color: white;
+}
+
+.song-info button:first-of-type {
+background: #1ed760;
+color: black;
+font-weight: bold;
+}
