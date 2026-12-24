@@ -1,21 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#a51f24">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BANJARA SONGS</title>
+
   <meta name="description" content="Listen to new and old Banjara songs and traditional Banjara folk music.">
+
+  <meta name="theme-color" content="#20e66a">
+
   <link rel="canonical" href="https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/">
-  <meta name="theme-color" content="#080d0b">
-  <title>Banjara Songs</title>
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+
+  <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
-<div style="width:100vw; position:relative; left:50%; transform:translateX(-50%); text-align:center; padding:15px 0; color:#00ff99; font-size:17px; font-weight:bold;">
-  Developed by Sai Kumar
-</div>
+
+  <div style="width:100vw; position:relative; left:50%; transform:translateX(-50%); text-align:center; padding:15px 0; color:#20e66a; font-size:17px; font-weight:bold;">
+    Developed by Sai Kumar
+  </div>
+
   <header class="topbar">
     <h1>ST SONGS</h1>
     <p>BANJARA SONGS</p>
@@ -38,10 +46,12 @@
           id="onlineQuery"
           placeholder="Search Banjara Songs..."
         >
+
         <button id="searchOnlineBtn">Search</button>
+
         <button id="voiceSearchBtn" type="button">
-  🎤 Voice
-</button>
+          🎤 Voice
+        </button>
       </div>
 
       <p id="onlineStatus">Search your favourite songs.</p>
@@ -83,7 +93,21 @@
     <p>Developed By Sai Kumar</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="./script.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js")
+          .then(function (registration) {
+            console.log("BANJARA SONGS App Ready");
+          })
+          .catch(function (error) {
+            console.log("Service Worker Error:", error);
+          });
+      });
+    }
+  </script>
 
 </body>
 </html>
