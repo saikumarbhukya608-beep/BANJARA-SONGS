@@ -292,3 +292,70 @@ footer {
     padding: 10px 3px;
   }
 }
+/* ST BANJARA MUSIC - GREEN BLACK THEME */
+
+:root {
+  --bg: #050805;
+  --panel: #101b15;
+  --card: #14231a;
+  --green: #20e66a;
+  --green2: #087d35;
+  --white: #ffffff;
+  --muted: #a5b5aa;
+}
+
+body {
+  background: #050805 !important;
+  color: #ffffff !important;
+}
+
+.topbar,
+footer {
+  background: #080d0b !important;
+  border-color: #20e66a !important;
+}
+
+.topbar h1,
+.hero h2,
+#online-banjara h2,
+#online-banjara h3 {
+  color: #20e66a !important;
+}
+
+.hero {
+  background: linear-gradient(135deg, #102c1c, #07120c) !important;
+  border: 1px solid #20e66a !important;
+}
+
+button {
+  background: linear-gradient(135deg, #20e66a, #087d35) !important;
+  color: #001b09 !important;
+  border: 1px solid #20e66a !important;
+}
+
+#voiceSearchBtn {
+  background: #087d35 !important;
+  color: white !important;
+}
+
+input {
+  background: #101b15 !important;
+  color: white !important;
+  border-color: #20e66a !important;
+}
+
+#onlineStatus,
+#onlineNowPlaying {
+  background: #101b15 !important;
+  color: #20e66a !important;
+  border-color: #20e66a !important;
+}
+
+.song-card {
+  background: #101b15 !important;
+  border: 1px solid #087d35 !important;
+}
+
+.song-info h4 {
+  color: white !important;
+}
