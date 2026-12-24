@@ -1,14 +1,13 @@
-
 {
-  "name": "ST Banjara Music",
-  "short_name": "ST Music",
+  "name": "BANJARA SONGS",
+  "short_name": "BANJARA",
   "description": "Traditional Banjara Songs",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#190b0b",
-  "theme_color": "#a51f24",
+  "background_color": "#050805",
+  "theme_color": "#20e66a",
   "icons": [
     {
       "src": "./icon-192.png",
