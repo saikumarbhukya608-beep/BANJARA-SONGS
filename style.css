@@ -359,3 +359,111 @@ input {
 .song-info h4 {
   color: white !important;
 }
+
+
+/* BANJARA SONGS - Premium Spotify Style */
+
+:root {
+  --bg: #080808;
+  --card: #181818;
+  --green: #1ed760;
+  --white: #ffffff;
+  --gray: #b3b3b3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--white) !important;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: linear-gradient(135deg, #123b24, #080808) !important;
+  padding: 25px 18px;
+  border-radius: 0 0 18px 18px;
+}
+
+header h1 {
+  color: var(--green) !important;
+  font-size: 28px;
+  font-weight: 900;
+}
+
+h2, h3 {
+  color: var(--white) !important;
+  font-weight: 800;
+}
+
+main, section {
+  padding: 12px;
+}
+
+button {
+  background: var(--green) !important;
+  color: #000 !important;
+  border: none !important;
+  border-radius: 25px !important;
+  padding: 12px 18px !important;
+  font-weight: bold;
+  margin: 5px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+input {
+  background: #242424 !important;
+  color: white !important;
+  border: 1px solid #444 !important;
+  border-radius: 25px !important;
+  padding: 14px !important;
+  width: 100%;
+}
+
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.song-grid > * {
+  background: var(--card) !important;
+  border-radius: 12px;
+  padding: 12px;
+  color: white !important;
+  overflow-wrap: anywhere;
+}
+
+#onlinePlayer,
+iframe {
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+footer {
+  background: #111 !important;
+  color: var(--gray) !important;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 25px;
+}
+
+footer a {
+  color: var(--green) !important;
+}
+
+@media (max-width: 380px) {
+  .song-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
