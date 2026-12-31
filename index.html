@@ -1,64 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#a51f24">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Banjara Songs - New & Old Banjara Folk Music | ST Banjara Music</title>
-
-  <meta name="description" content="Listen to the latest and classic Banjara songs, Banjara folk music and traditional Banjara music online. Discover Banjara songs on ST Banjara Music.">
-<meta name="keywords" content="Banjara Songs, New Banjara Songs, Old Banjara Songs, Banjara DJ Songs, Banjara Folk Music, ST Banjara Music">
-  <meta name="theme-color" content="#20e66a">
-<meta property="og:title" content="Banjara Songs - ST Banjara Music">
-
-<meta property="og:description" content="Listen to new and old Banjara songs, traditional Banjara folk music and DJ songs online.">
-
-<meta property="og:type" content="website">
-
-<meta property="og:url" content="https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/">
-
-<meta name="twitter:card" content="summary">
-  <meta property="og:image" content="https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/icon-512-1.png">
-
-<link rel="icon" type="image/png" href="./icon-512-1.png">
+  <meta name="description" content="Listen to new and old Banjara songs and traditional Banjara folk music.">
   <link rel="canonical" href="https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/">
-
-  <link rel="manifest" href="./manifest.webmanifest">
-
-  <link rel="stylesheet" href="./style.css">
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "BANJARA SONGS",
-  "alternateName": "ST Banjara Music",
-  "url": "https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/",
-  "description": "Listen to new and old Banjara songs and traditional Banjara folk music."
-}
-</script>
+  <meta name="theme-color" content="#080d0b">
+  <title>Banjara Songs</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
-  <div style="width:100vw; position:relative; left:50%; transform:translateX(-50%); text-align:center; padding:15px 0; color:#20e66a; font-size:17px; font-weight:bold;">
-    Developed by Sai Kumar
-  </div>
-
-  <header>
-    <h1>BANJARA SONGS</h1>
-    <p>
-Welcome to BANJARA SONGS. Listen to new and old
-Banjara songs, traditional Banjara folk music,
-Banjara DJ songs and Banjara cultural music online.
-Discover your favourite Banjara songs in one place.
-    </p>
+<div style="width:100vw; position:relative; left:50%; transform:translateX(-50%); text-align:center; padding:15px 0; color:#00ff99; font-size:17px; font-weight:bold;">
+  Developed by Sai Kumar
+</div>
+  <header class="topbar">
+    <h1>ST SONGS</h1>
+    <p>BANJARA SONGS</p>
   </header>
 
   <main>
 
     <section class="hero">
-      <h2>Banjara Songs</h2>
+      <h2>Banjara Music</h2>
       <p>New & Old Banjara Songs</p>
     </section>
 
@@ -72,12 +38,10 @@ Discover your favourite Banjara songs in one place.
           id="onlineQuery"
           placeholder="Search Banjara Songs..."
         >
-
         <button id="searchOnlineBtn">Search</button>
-
         <button id="voiceSearchBtn" type="button">
-          🎤 Voice
-        </button>
+  🎤 Voice
+</button>
       </div>
 
       <p id="onlineStatus">Search your favourite songs.</p>
@@ -117,30 +81,9 @@ Discover your favourite Banjara songs in one place.
   <footer>
     <p>© 2026 Banjara Songs</p>
     <p>Developed By Sai Kumar</p>
-    <p><strong>Copyright Notice</strong></p>
-<p>
-Songs and videos are played through YouTube's official player.
-All music, videos, and related rights belong to their respective owners.
-ST BANJARA MUSIC does not claim ownership of third-party content.
-  <p><a href="./privacy.html">Privacy Policy</a></p>
-</p>
   </footer>
 
-  <script src="./script.js"></script>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("./sw.js")
-          .then(function (registration) {
-            console.log("BANJARA SONGS App Ready");
-          })
-          .catch(function (error) {
-            console.log("Service Worker Error:", error);
-          });
-      });
-    }
-  </script>
+  <script src="script.js"></script>
 
 </body>
 </html>
