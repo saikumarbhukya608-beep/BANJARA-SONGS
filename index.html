@@ -1,31 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#a51f24">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Listen to new and old Banjara songs and traditional Banjara folk music.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Banjara Songs - New & Old Banjara Folk Music | ST Banjara Music</title>
+
+  <meta name="description" content="Listen to new and old Banjara songs, traditional Banjara folk music and Banjara DJ songs online. Discover your favourite music on ST Banjara Music.">
+
+  <meta name="keywords" content="Banjara Songs, New Banjara Songs, Old Banjara Songs, Banjara DJ Songs, Banjara Folk Music, ST Banjara Music">
+
+  <meta name="theme-color" content="#20e66a">
+
+  <meta property="og:title" content="Banjara Songs - ST Banjara Music">
+  <meta property="og:description" content="Listen to new and old Banjara songs and traditional Banjara folk music online.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/">
+  <meta property="og:image" content="https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/icon-512-1.png">
+
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" href="./icon-512-1.png">
   <link rel="canonical" href="https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/">
-  <meta name="theme-color" content="#080d0b">
-  <title>Banjara Songs</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "BANJARA SONGS",
+    "alternateName": "ST Banjara Music",
+    "url": "https://saikumarbhukya608-beep.github.io/BANJARA-SONGS/",
+    "description": "Listen to new and old Banjara songs and traditional Banjara folk music."
+  }
+  </script>
+
+  <script src="./script.js" defer></script>
 </head>
 
 <body>
-<div style="width:100vw; position:relative; left:50%; transform:translateX(-50%); text-align:center; padding:15px 0; color:#00ff99; font-size:17px; font-weight:bold;">
-  Developed by Sai Kumar
-</div>
-  <header class="topbar">
-    <h1>ST SONGS</h1>
-    <p>BANJARA SONGS</p>
+
+  <div style="width:100%; text-align:center; padding:15px 0; color:#20e66a; font-size:17px; font-weight:bold;">
+    Developed by Sai Kumar
+  </div>
+
+  <header>
+    <h1>BANJARA SONGS</h1>
+    <p>
+      Welcome to BANJARA SONGS. Listen to new and old
+      Banjara songs, traditional Banjara folk music,
+      Banjara DJ songs and Banjara cultural music online.
+      Discover your favourite Banjara songs in one place.
+    </p>
   </header>
 
   <main>
 
     <section class="hero">
-      <h2>Banjara Music</h2>
-      <p>New & Old Banjara Songs</p>
+      <h2>Banjara Songs</h2>
+      <p>New &amp; Old Banjara Songs</p>
     </section>
 
     <section id="online-banjara">
@@ -37,35 +72,40 @@
           type="search"
           id="onlineQuery"
           placeholder="Search Banjara Songs..."
+          aria-label="Search Banjara songs"
         >
-        <button id="searchOnlineBtn">Search</button>
+
+        <button id="searchOnlineBtn" type="button">Search</button>
+
         <button id="voiceSearchBtn" type="button">
-  🎤 Voice
-</button>
+          🎤 Voice
+        </button>
       </div>
 
-      <p id="onlineStatus">Search your favourite songs.</p>
+      <p id="onlineStatus" role="status" aria-live="polite">
+        Search your favourite songs.
+      </p>
 
       <div class="music-buttons">
-        <button id="playAllOnlineBtn">Play All</button>
-        <button id="addAllOnlineBtn">Add All</button>
-        <button id="refreshOnlineBtn">Refresh</button>
+        <button id="playAllOnlineBtn" type="button">Play All</button>
+        <button id="addAllOnlineBtn" type="button">Add All</button>
+        <button id="refreshOnlineBtn" type="button">Refresh</button>
       </div>
 
       <div id="youtubePlayerWrap">
         <div id="youtubePlayer"></div>
       </div>
 
-      <div id="onlineNowPlaying">
+      <div id="onlineNowPlaying" aria-live="polite">
         Now Playing: No Song
       </div>
 
       <div class="player-controls">
-        <button id="onlinePrevBtn">Previous</button>
-        <button id="onlinePlayPauseBtn">Play / Pause</button>
-        <button id="onlineNextBtn">Next</button>
-        <button id="onlineShuffleBtn">Shuffle</button>
-        <button id="onlineRepeatBtn">Repeat Off</button>
+        <button id="onlinePrevBtn" type="button">Previous</button>
+        <button id="onlinePlayPauseBtn" type="button">Play / Pause</button>
+        <button id="onlineNextBtn" type="button">Next</button>
+        <button id="onlineShuffleBtn" type="button">Shuffle OFF</button>
+        <button id="onlineRepeatBtn" type="button">Repeat Off</button>
       </div>
 
       <h3>Search Results</h3>
@@ -81,9 +121,33 @@
   <footer>
     <p>© 2026 Banjara Songs</p>
     <p>Developed By Sai Kumar</p>
+
+    <p><strong>Copyright Notice</strong></p>
+
+    <p>
+      Songs and videos are played through YouTube's official player.
+      All music, videos, and related rights belong to their respective owners.
+      ST BANJARA MUSIC does not claim ownership of third-party content.
+    </p>
+
+    <p>
+      <a href="./privacy.html">Privacy Policy</a>
+    </p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js")
+          .then(function () {
+            console.log("BANJARA SONGS App Ready");
+          })
+          .catch(function (error) {
+            console.warn("Service Worker Error:", error);
+          });
+      });
+    }
+  </script>
 
 </body>
 </html>
