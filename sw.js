@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "st-banjara-music-v1";
+const CACHE_NAME = "st-banjara-music-v2";
 
 const FILES_TO_CACHE = [
   "./",
